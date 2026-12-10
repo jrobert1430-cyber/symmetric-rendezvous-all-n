@@ -1,0 +1,7 @@
+check_k9_u_and_mc
+check_twisted_exact
+exact_twisted_and_k9
+probe_kronecker_all
+test_all_n
+*.o
+__pycache__/
