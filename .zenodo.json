@@ -1,0 +1,21 @@
+{
+  "title": "Symmetric Rendezvous on Complete Graphs K_n (ALL n >= 4): Universal Cell-Balanced Latin-Transversal Three-Way Collapse Theorem & Exact K_9 World-Record Certificate",
+  "upload_type": "software",
+  "description": "Standalone Lean 4.36.0 formalization and exact verifier proving the Universal Cell-Balanced Latin-Transversal Three-Way Collapse Theorem across all n >= 4 (including Euler's non-MOLS order m = 6) and certifying the exact K_9 world record for symmetric rendezvous on complete graphs.",
+  "creators": [
+    {
+      "name": "Roberts, Josh",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-6232-3934"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "symmetric rendezvous",
+    "complete graphs",
+    "Latin squares",
+    "transversals",
+    "Kronecker product",
+    "Lean 4"
+  ]
+}

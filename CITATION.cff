@@ -2,9 +2,12 @@ cff-version: 1.2.0
 title: "Symmetric Rendezvous on Complete Graphs K_n (ALL n >= 4): Universal Cell-Balanced Latin-Transversal Three-Way Collapse Theorem & Exact K_9 World-Record Certificate"
 message: "If you use this Lean 4.36.0 formalization or verification suite, please cite it as below."
 type: software
+version: "1.0.0"
 authors:
-  - given-names: "Jacob"
+  - given-names: "Josh"
     family-names: "Roberts"
+    orcid: "https://orcid.org/0009-0005-6232-3934"
+    affiliation: "Independent Researcher"
 date-released: "2026-12-09"
 license: MIT
 keywords:
@@ -13,5 +16,4 @@ keywords:
   - Latin squares
   - transversals
   - Kronecker product
-  - autotopism
   - Lean 4
