@@ -1,0 +1,1115 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!65!black,urlcolor=blue!55!black]{hyperref}
+\def\UrlBreaks{\do\/\do-\do\_}
+
+\hypersetup{
+  pdftitle={Latin-Transversal Three-Way Collapse, Affine Pencils, and Certified Records for Symmetric Rendezvous on Complete Graphs},
+  pdfauthor={Josh Roberts}
+}
+
+\numberwithin{equation}{section}
+\emergencystretch=1.5em
+
+\newcommand{\code}[1]{{\normalfont\ttfamily\small\def\_{\textunderscore\penalty100\hskip0pt\relax}#1}}
+\newcommand{\act}[1]{\text{\normalfont\scshape #1}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\AGL}{\operatorname{AGL}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\eqc}{\operatorname{eq}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\AW}{\mathrm{AW}}
+\newcommand{\FSD}{\mathrm{FSD}}
+\newcommand{\Rdist}{R_{\mathrm{distinct}}}
+\newcommand{\Runcond}{R_{\mathrm{uncond}}}
+\newcommand{\ind}{\mathbf{1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\title{\Large\textbf{Latin-Transversal Three-Way Collapse, Affine Pencils,\\and Certified Records for Symmetric Rendezvous\\on Complete Graphs $K_n$}}
+
+\author{Josh Roberts\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0005-6232-3934}{0009-0005-6232-3934}. See the Reproducibility and AI-Assistance Disclosure section at the end of the paper.}}
+
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Alpern's discrete symmetric rendezvous search game on the complete graph $K_n$ ($n = m + 1 \ge 4$), two anonymous players start at distinct vertices with independent uniformly random private labelings of the remaining $m$ vertices and execute identical randomized strategies without communication to minimize the expected meeting time $\Rdist(K_n)$. Anderson and Weber (1990) introduced the benchmark i.i.d.\ block-of-$m$ tour strategy $\AW(n)$, which Weber (2012) proved optimal on $K_3$ ($\Rdist(K_3) = 5/2$) after first disproving its optimality on $K_4$ (Weber, 2009); Cembrano, Fischer, and Klimm (2026) recently proved $\AW(n)$ suboptimal for every finite $n \ge 5$ and uniformly for all $n \ge 4$, with an analytical improvement lower bound $\Delta \ge 483(1-\theta)^6 / (n-1)^8$.
+
+We introduce a combinatorial framework based on \emph{cell-balanced Latin-transversal families} and \emph{multi-phase affine pencils} that collapses multi-phase meeting collisions onto a single vertex, together with exact rational certificates for $K_4$ through $K_9$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Universal All-$m \ge 3$ Combinatorial Collapse:} For every integer $m \ge 3$ (every $K_n$ with $n \ge 4$, including Euler's non-MOLS order $m = 6$ and all $m \equiv 2 \pmod 4$), we constructively exhibit a cell-balanced Latin-transversal family $(L, \mathcal{T}, c)$ satisfying an exact three-way fixed-point collapse, the pairwise forbidden-edge law $|E(H_{a,b})| + 2\,\eqc(a,b) = 3m$, and exact mean forbidden edges $\E[|E(H_{a,b})|] = 3m - 2$ (a full $+1$ edge surplus over the independent 3-phase baseline $3m - 3$). The proof combines Kronecker product closure with five base families, including an explicit 2-orbit rational-weighted construction on a twisted Latin square $L_{2p}$ for every odd prime $p \ge 5$.
+  \item \textbf{Sharp Threshold from Mean Surplus to Strict Survival Gain:} We prove that exact mean $3m - 2$ alone is insufficient for strict rendezvous improvement when the self-repeat probability is $\Theta(1/m)$ (e.g., $c = 1$ cyclic shift families lose to $\AW(n)$ asymptotically by $(e^{-1} - 4e^{-3})/m + O(m^{-2})$), and identify the vanishing-repeat-atom and second-moment criterion ($\Prob[a = b] = o(1/m)$, $\E[\eqc(a,b)^2] = o(m)$) under which the $+1$ edge surplus produces $S_3 < S_1^3$ and $\Omega(1)$ rendezvous gain.
+  \item \textbf{Universal $k$-Phase Affine Pencils and $\Omega(1)$ Asymptotic Gain:} Over every finite field $\F_q$ ($q \ge 4$) and phase count $3 \le k \le q$, the $k$-phase affine pencil of size $M = q(q-k+1)$ achieves exact mean forbidden edges $kq - (k-1)$ (surplus $+\binom{k-1}{2}$) with $\Prob[a=b] = M^{-1} = O(q^{-2})$, yielding strictly positive constant asymptotic gains over $\AW(K_{q+1})$ as $q \to \infty$: from $+0.0170944$ at $k = 3$ up to $+0.0279258$ at $k = 10$ (a $\Theta(n^8)\times$ improvement over the CFK Theorem~2 lower bound).
+  \item \textbf{Exact Rational World Records on $K_4$--$K_9$:} We establish exact rational upper bounds on $\Rdist(K_n)$ for $K_4$ ($2.015\times$ optimal $\FSD(4)$, $17.15\times$ Weber 2009), $K_5$ ($5.23\times$ optimal $\FSD(5)$), $K_6$ ($5.56\times$ optimal $\FSD(6)$), $K_7$ via the non-group Euler square \code{MC6\_05} ($258.2\times$ CFK Theorem~2 LB, illustrating failure of shift-invariance $U_2 = 7S_2 - 1200 \ne 7S_2$), $K_8$ via all $133$ orthomorphisms of $\Z_7$ ($1{,}897.1\times$ CFK LB, improving on $\AGL(1,\F_7)$ by $+53.1\%$), and $K_9$ via $\AGL(1,\F_8)$ ($3{,}700.77\times$ CFK LB).
+\end{enumerate}
+All combinatorial theorems, Bellman renewal systems, and record inequalities are formally checked in standalone zero-Mathlib Lean~4.36.0 ($8{,}137$ lines across six modules, zero \code{sorry}, zero \code{native\_decide}, standard axioms only), with a transparent trust boundary separating Lean-internal full enumerations ($K_4$--$K_6$) from externally verified exact enumerations and rook-polynomial DP ($K_7$--$K_9$).
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 05B15, 91A24, 60C05, 05A05, 68V20.\\
+\textbf{Keywords:} symmetric rendezvous search; complete graph; Latin square; transversal; orthomorphism; affine group; rook polynomial; Lean~4 formal verification.
+
+% =============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% =============================================================================
+
+In the discrete-time \emph{symmetric rendezvous search game} on the complete graph $K_n$ ($n \ge 2$), introduced by Anderson and Weber~\cite{anderson1990rendezvous} and placed in the general isometry-group framework of Alpern~\cite{alpern1995rendezvous} and Alpern and Gal~\cite{alpern2003theory}, two anonymous, non-communicating players are placed at distinct vertices $h_1 \ne h_2$ of $K_n$. Each player recognizes only its own initial vertex (its \emph{home}, labeled~$0$ locally) and holds an independent, uniformly random private bijection $\pi_i : \{1, \dots, m\} \to V(K_n) \setminus \{h_i\}$, where $m = n - 1$, labeling the remaining $m$ vertices. At each discrete time step $t = 1, 2, \dots$, both players simultaneously move to a vertex of their choice (possibly staying at their current location) according to the \emph{exact same} randomized strategy, using only their local vertex labels and private history. The game terminates at the first step $\tau \ge 1$ at which both players occupy the same vertex of $K_n$.
+
+\paragraph{Conventions on expected meeting time.}
+Because the literature employs two closely related initial-placement conventions, we record both explicitly throughout this paper. Conditioning on distinct starting vertices $h_1 \ne h_2$ defines the \emph{distinct-start} expected meeting time
+\[
+  \Rdist(K_n) \;=\; \E[\tau \mid h_1 \ne h_2],
+\]
+which matches the convention of Weber~\cite{weber2009anderson,weber2012optimal} and Cembrano, Fischer, and Klimm~\cite{cembrano2026faster}. Under uniformly random independent placement $(h_1, h_2) \in V(K_n)^2$, the players already coincide at $t = 0$ with probability $1/n$, so the \emph{unconditioned} expected meeting time (with $t = 0$ meeting time zero) is
+\begin{equation}
+\label{eq:conv_relation}
+  \Runcond(K_n) \;=\; \frac{n-1}{n}\,\Rdist(K_n).
+\end{equation}
+In the original indexing of Anderson and Weber~\cite{anderson1990rendezvous}, players instead choose their first location at $t = 1$ with probability $1/n$ of immediate coincidence, yielding $R_{\mathrm{AW90}}(K_n) = 1 + \frac{n-1}{n}\Rdist(K_n)$ (giving $2$ on $K_2$ and $8/3$ on $K_3$, corresponding to $\Rdist(K_2) = 2$ and $\Rdist(K_3) = 5/2$). Crucially, for any two strategies on $K_n$, their difference in unconditioned expectations is $\frac{n-1}{n}\Delta\Rdist$ under both $t \ge 0$ and $t \ge 1$ unconditioned conventions.
+
+\paragraph{Historical background.}
+Anderson and Weber~\cite{anderson1990rendezvous} analyzed the canonical memoryless block-of-$m$ strategy $\AW(n)$: in each $m$-step block, a player independently stays at home for all $m$ steps with probability $p \in (0, 1)$, or with probability $1 - p$ executes a uniformly random tour visiting all $m$ non-home vertices in $m$ steps. Optimizing over $p$ yields an algebraic expected meeting time $R_{\AW}(n)$ satisfying
+\begin{equation}
+\label{eq:aw_asymp}
+  \lim_{n \to \infty} \frac{R_{\AW}(n)}{n} \;=\; c_{\AW} \;\approx\; 0.8288849738,
+  \qquad p^*_{\AW}(\infty) \;\approx\; 0.2474894218,
+\end{equation}
+substantially improving on purely independent uniform per-step guessing ($\Rdist = n$).
+
+For $n = 2$, $\AW(2)$ with $p = 1/2$ is trivially optimal ($\Rdist(K_2) = 2$). For $n = 3$, Weber~\cite{weber2012optimal} proved that $\AW(3)$ with $p = 1/3$ is optimal ($\Rdist(K_3) = 5/2$), resolving the first non-trivial case of the symmetric rendezvous game. Earlier, however, Weber~\cite{weber2009anderson} had already shown that $\AW(4)$ is \emph{not} optimal on $K_4$, exhibiting a strategy achieving $\Rdist \approx 3.4245180421 < R_{\AW}(4) = (15 + \sqrt{681})/12 \approx 3.4246647251$ (a gain of $\Delta \approx 1.467 \times 10^{-4}$). Whether $\AW(n)$ is optimal for $n \ge 5$ remained open until the recent result of Cembrano, Fischer, and Klimm~\cite{cembrano2026faster}, who constructed an explicit uniform $3$-tour correlated strategy $\FSD(n)$ leveraging cliques in the complement of the derangement graph. Their construction proves that $\AW(n)$ is suboptimal for every finite $n \ge 5$ (and uniformly for all $n \ge 4$), yielding an exact formula on $K_4$ with optimal gain $\Delta_{\FSD}^*(4) \approx 0.001248727$ and, for all $n \ge 5$ and stay probability $\theta \in [0, 1)$, the analytical improvement lower bound (Theorem~2 of~\cite{cembrano2026faster}):
+\begin{equation}
+\label{eq:cfk_thm2}
+  R_{\AW}(n; \theta) - R_{\FSD}(n; \theta) \;\ge\; \frac{483\,(1 - \theta)^6}{(n - 1)^8}.
+\end{equation}
+This lower bound decays as $\Theta(n^{-8})$ as $n \to \infty$, leaving open both whether an $\Omega(1)$ constant-order additive improvement over $R_{\AW}(n)$ is achievable as $n \to \infty$, and how far $\Rdist(K_n)$ can be lowered by structured algebraic and combinatorial tour correlations.
+
+\subsection{Overview of Main Results}
+
+The central geometric mechanism of this paper is \emph{multi-phase fixed-point collapse}. Suppose two players execute $k$ consecutive $m$-step tours $t_0^{(a)}, \dots, t_{k-1}^{(a)}$ and $t_0^{(b)}, \dots, t_{k-1}^{(b)}$ drawn independently from a common symmetric family $\mathcal{T}$ of $k$-tuples of permutations of $[m] := \{0, \dots, m-1\}$ (canonicalized to $t_0 = \id$ via $S_m$-symmetrization). Define the relative transitions
+\[
+  \tau_j \;=\; t_j^{(b)} \circ \bigl(t_j^{(a)}\bigr)^{-1} \qquad (0 \le j \le k-1),
+\]
+so $\tau_0 = \id$, and form the \emph{forbidden bipartite graph} $H_{a,b} \subseteq [m] \times [m]$ with edge set
+\begin{equation}
+\label{eq:forb_graph_def}
+  E(H_{a,b}) \;=\; \bigl\{\bigl(y,\, \tau_j(y)\bigr) : y \in [m],\; 0 \le j \le k-1\bigr\}.
+\end{equation}
+Because avoiding rendezvous across all $k$ phases corresponds to choosing a private-labeling bijection avoiding $H_{a,b}$ (after deleting the two non-colliding home endpoints, Section~\ref{sec:model}), maximizing $|E(H_{a,b})|$ minimizes the $k$-phase survival probability $S_k$. For $k$ independent random tours, each of the $\binom{k}{2}$ pairs of transitions $(\tau_i, \tau_j)$ collides at an average of $1$ vertex, leaving $\E[|E(H)|] = km - \binom{k}{2} + O(m^{-1})$ forbidden edges (for $k = 3$, this baseline is $3m - 3$). If instead the transitions are correlated so that whenever two phases collide at a vertex $y$, \emph{all} $k$ phases collapse simultaneously onto $(y, y)$, then the $\binom{k}{2}$ pairwise collisions coalesce into $k - 1$ redundant edges at a single vertex, raising $|E(H_{a,b})|$ from $km - \binom{k}{2}$ to $km - (k - 1)$—a strict surplus of $+\binom{k-1}{2}$ forbidden edges.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.96\textwidth}{%
+\small
+\centering
+\textbf{(a) Zero-Communication $3$-Phase Cyclic Renewal Automaton ($m = n-1$ steps/block)}\\[4pt]
+\setlength{\unitlength}{1mm}
+\begin{picture}(148,36)
+  % Phase 0 box
+  \put(4,12){\framebox(34,14){\shortstack{\textbf{Phase 0}\\$t_0 = \id$, stay $p_0$}}}
+  % Phase 1 box
+  \put(57,12){\framebox(34,14){\shortstack{\textbf{Phase 1}\\$t_1 = s_1^{-1}$, stay $p_1$}}}
+  % Phase 2 box
+  \put(110,12){\framebox(34,14){\shortstack{\textbf{Phase 2}\\$t_2 = s_2^{-1}$, stay $p_2$}}}
+  % Forward arrows (TOUR,TOUR) no-meet
+  \put(38,19){\vector(1,0){19}}
+  \put(38,21){\makebox(19,0)[c]{\fontsize{6.2}{7.2}\selectfont $(T,T)$ no-meet}}
+  \put(91,19){\vector(1,0){19}}
+  \put(91,21){\makebox(19,0)[c]{\fontsize{6.2}{7.2}\selectfont $(T,T)$ no-meet}}
+  % Self-loops (STAY,STAY)
+  \put(21,26){\line(0,1){5}}
+  \put(21,31){\line(-1,0){10}}
+  \put(11,31){\vector(0,-1){5}}
+  \put(1,32.5){\scriptsize $(S,S)$: stay in ph.\,0}
+  \put(74,26){\line(0,1){5}}
+  \put(74,31){\line(-1,0){10}}
+  \put(64,31){\vector(0,-1){5}}
+  \put(54,32.5){\scriptsize $(S,S)$: stay in ph.\,1}
+  \put(127,26){\line(0,1){5}}
+  \put(127,31){\line(-1,0){10}}
+  \put(117,31){\vector(0,-1){5}}
+  \put(107,32.5){\scriptsize $(S,S)$: stay in ph.\,2}
+  % Renewal arrow from Phase 2 back to Phase 0
+  \put(127,12){\line(0,-1){7}}
+  \put(127,5){\line(-1,0){106}}
+  \put(21,5){\vector(0,1){7}}
+  \put(41,1.5){\scriptsize $(T,T)$ no-meet $\Rightarrow$ fresh independent $S_m$-relabeling \& transversal draw}
+  % Meet note
+  \put(23,7.6){\makebox(102,0)[c]{\scriptsize \textit{$(S,T)$ and $(T,S)$ meet w.p.\,$1$ within the $m$-step block (absorbing).}}}
+\end{picture}
+\\[6pt]
+\hrule
+\vspace{5pt}
+\textbf{(b) Three-Way Fixed-Point Collapse in $H_{a,b}$ (Latin Square $L$, Transversals $s_1^{(a)}, s_1^{(b)}$)}\\[4pt]
+{\footnotesize
+\begin{tabularx}{0.95\textwidth}{@{}>{\centering\arraybackslash}p{0.42\textwidth}@{\hspace{8pt}}>{\centering\arraybackslash}X@{}}
+\textbf{Generic independent $3$-phase tours} & \textbf{Latin-transversal $3$-way collapse ($s_2(y) = L(y, s_1(y))$)} \\
+$\tau_1(y_1) = y_1$,\; $\tau_2(y_2) = y_2$,\; $\tau_1(y_3) = \tau_2(y_3)$ & $\tau_1(y) = y \iff \tau_2(y) = y \iff \tau_1(y) = \tau_2(y) \iff s_1^{(a)}(y) = s_1^{(b)}(y)$ \\
+$3$ separate collisions $\implies \E[|E(H)|] = 3m - 3$ & All $3$ merge at each match $\implies |E(H_{a,b})| + 2\,\eqc(a,b) = 3m$ \\
+\end{tabularx}}
+}}
+\caption{Zero-communication $3$-phase renewal synchronization and the Latin-transversal three-way collapse mechanism. Conditional on surviving an $m$-step block, a player who stayed deduces both stayed (remaining in the current phase), while a player who toured deduces both toured (advancing modulo~$3$).}
+\label{fig:mechanism}
+\end{figure}
+
+Our first theorem proves that exact three-way collapse with mean forbidden edges $3m - 2$ exists constructively for \emph{every} order $m \ge 3$ (every $K_n$ with $n \ge 4$), overcoming both the finite-field restriction and the Euler $m \equiv 2 \pmod 4$ non-MOLS barrier.
+
+\begin{theorem}[Universal All-$m \ge 3$ Cell-Balanced Latin-Transversal Collapse]
+\label{thm:universal_all_m}
+For every integer $m \ge 3$, there constructively exists a Latin square $L : [m] \times [m] \to [m]$, a nonempty finite list (multiset) $\mathcal{T}$ of transversals of $L$, and a positive integer $c \ge 1$ with $|\mathcal{T}| = m c$ such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Exact three-way collapse:} Setting $t_0 = \id$, $t_1 = s_1^{-1}$, and $t_2 = s_2^{-1}$ where $s_2(y) = L(y, s_1(y))$, every pair $a, b \in \mathcal{T}$ and every $y \in [m]$ satisfy
+  \begin{equation}
+  \label{eq:three_way_intro}
+    \tau_1(y) = y \;\Longleftrightarrow\; \tau_2(y) = y \;\Longleftrightarrow\; \tau_1(y) = \tau_2(y) \;\Longleftrightarrow\; s_1^{(a)}(y) = s_1^{(b)}(y),
+  \end{equation}
+  and consequently $|E(H_{a,b})| + 2\,\eqc(s_1^{(a)}, s_1^{(b)}) = 3m$, where $\eqc(f, g) = |\{y \in [m] : f(y) = g(y)\}|$.
+  \item \emph{Cell balance:} For every cell $(y, x) \in [m]^2$, $|\{a \in \mathcal{T} : s_1^{(a)}(y) = x\}| = c$.
+  \item \emph{Exact mean forbidden edges:} Under independent uniform draws $a, b \in \mathcal{T}$,
+  \begin{equation}
+  \label{eq:mean_3m_minus_2}
+    \sum_{a, b \in \mathcal{T}} |E(H_{a,b})| \;=\; |\mathcal{T}|^2 (3m - 2),
+    \qquad\text{i.e.,}\qquad
+    \E[|E(H_{a,b})|] \;=\; 3m - 2.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:universal_all_m} is formally kernel-verified in Lean~4.36.0 (\code{universal\_all\_m\_ge\_3\_latin\_collapse}). It is essential, however, to distinguish the combinatorial $+1$ forbidden-edge mean~\eqref{eq:mean_3m_minus_2} from a strict reduction in the $3$-phase survival probability $S_3$ below the Anderson--Weber baseline $S_1^3$. Because the survival probability is a \emph{convex} function of $|E(H_{a,b})|$ (scaling roughly as $\exp(-|E(H_{a,b})|/m)$), a large self-repeat atom $\Prob[a = b]$ incurs a Jensen penalty that can overturn the $+1$ mean edge surplus. Our second theorem makes this threshold mathematically sharp.
+
+\begin{theorem}[Sharp Threshold Between Mean $3m - 2$ and Strict Survival Gain]
+\label{thm:threshold}
+Let $(L_m, \mu_m)$ be a sequence of cell-balanced Latin-transversal distributions of order $m \to \infty$ (hence $\E[|E(H_{a,b})|] = 3m - 2$ for every $m$), and let $S_1 = S_1^{\AW}(K_{m+1}) = e^{-1}(1 + m^{-1} + O(m^{-2}))$ be the single-phase non-meeting probability.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Failure of $c = 1$ shift witnesses:} For the cyclic shift family on odd $m$ ($|\mathcal{T}| = m$, $c = 1$, $\Prob[a = b] = 1/m$), the $3$-phase non-meeting probability satisfies
+  \[
+    S_3 \;=\; S_1^3 + \frac{e^{-1} - 4e^{-3}}{m} + O(m^{-2}) \;\approx\; S_1^3 + \frac{0.16873}{m} \;>\; S_1^3,
+  \]
+  so $c = 1$ cell-balanced shift families strictly \emph{lose} to $\AW(K_{m+1})$ for all sufficiently large $m$.
+  \item \emph{Sufficient second-moment / vanishing-repeat-atom criterion:} Suppose instead that $\Prob[a = b] = o(1/m)$ and there exists an event $\mathcal{G}_m$ with $\Prob[\mathcal{G}_m^c] = o(1/m)$ on which $\eqc(a,b) \le C_0$ is uniformly bounded (or more generally $\E[\eqc(a,b)^2] = O(1)$ with $\max_{(a,b) \in \mathcal{G}_m} \eqc(a,b) = o(\sqrt{m})$). Then
+  \begin{equation}
+  \label{eq:s3_drop}
+    S_3 \;=\; S_1^3 \left(1 - \frac{1}{m} + o\!\left(\frac{1}{m}\right)\right) \;<\; S_1^3
+  \end{equation}
+  for all sufficiently large $m$, yielding an $\Omega(1)$ strict additive gain in $\Rdist(K_{m+1})$ over $R_{\AW}(K_{m+1})$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:threshold}(ii) is achieved constructively across multiple high-multiplicity families: by the Euler order-$6$ square \code{MC6\_05} ($c = 4$, on $K_7$), the $133$ orthomorphisms of $\Z_7$ ($c = 19$, on $K_8$), the twisted $2$-orbit family on $L_{2p}$ ($\Prob[a = b] = O(p^{-2})$, verified on $K_{11}$ to yield $S_3 \approx 0.0625327 < S_1^3 \approx 0.0662666$), and—for all prime powers $q$ and arbitrary phase counts $3 \le k \le q$—by our universal $k$-phase affine pencil family.
+
+\begin{theorem}[Universal $k$-Phase Affine Pencil-Collapse and $\Omega(1)$ Constant Gain]
+\label{thm:agl_pencil}
+Let $\F_q$ be any finite field of order $q \ge 4$, let $k \in \{3, \dots, q\}$, and let $\mu_0, \dots, \mu_{k-2} \in \F_q$ be pairwise distinct shifts. Set $U = \{u \in \F_q : u + \mu_j \ne 0 \text{ for all } 0 \le j \le k-2\}$ ($|U| = q - k + 1$), and for each parameter $(u, v) \in U \times \F_q$ ($M = q(q - k + 1)$ schedules) define the $k$-phase tours
+\begin{equation}
+\label{eq:pencil_def}
+  t_0^{(u,v)}(x) \;=\; x, \qquad t_{j+1}^{(u,v)}(x) \;=\; (x - v)(u + \mu_j)^{-1} \qquad (0 \le j \le k-2).
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item Every $t_j^{(u,v)}$ is a bijection $\F_q \to \F_q$.
+  \item For every pair $((u_1, v_1), (u_2, v_2)) \in (U \times \F_q)^2$, the forbidden bipartite graph $H$ has exact edge count
+  \[
+    |E(H)| \;=\;
+    \begin{cases}
+      kq - (k - 1), & \text{if } u_1 \ne u_2 \text{ (collapse at } y^* = (v_2-v_1)(u_1-u_2)^{-1}\text{)},\\
+      kq,           & \text{if } u_1 = u_2 \text{ and } v_1 \ne v_2 \text{ (pairwise disjoint derangements)},\\
+      q,            & \text{if } (u_1, v_1) = (u_2, v_2).
+    \end{cases}
+  \]
+  \item Averaged uniformly over $(U \times \F_q)^2$, the derangement bonus and self-repeat penalty cancel identically:
+  \begin{equation}
+  \label{eq:pencil_mean}
+    \sum_{(u_1,v_1),(u_2,v_2) \in U \times \F_q} |E(H)| \;=\; M^2 \bigl(kq - (k - 1)\bigr),
+  \end{equation}
+  exceeding the generic uncollapsed baseline $kq - \binom{k}{2}$ by $+\binom{k-1}{2} \ge 1$.
+  \item Because $\Prob[(u_1,v_1) = (u_2,v_2)] = M^{-1} = O(q^{-2})$, for every fixed $k \ge 3$ the $k$-phase affine pencil achieves a strictly positive constant asymptotic gain over Anderson--Weber as $q \to \infty$ (Table~\ref{tab:asymptotic}), growing from $+0.0170944$ at $k = 3$ to $+0.0279258$ at $k = 10$—a $\Theta(n^8)\times$ asymptotic improvement over the CFK Theorem~2 lower bound~\eqref{eq:cfk_thm2}.
+\end{enumerate}
+\end{theorem}
+
+Finally, combining exact algebraic constructions, exact integer moment evaluation, and denominator-cleared Bellman renewal analysis yields certified exact-rational upper bounds for every complete graph from $K_4$ through $K_9$.
+
+\begin{theorem}[Certified Exact-Rational World Records on $K_4$ through $K_9$]
+\label{thm:records}
+For each $n \in \{4, 5, 6, 7, 8, 9\}$, the explicit zero-communication strategies constructed in Section~\ref{sec:records} achieve the exact rational distinct-start expected meeting times $\Rdist(K_n)$ (and unconditioned values $\Runcond(K_n) = \frac{n-1}{n}\Rdist(K_n)$) listed in Table~\ref{tab:master_records}, strictly improving on $R_{\AW}(n)$ by $2.015\times$ optimal $\FSD(4)$ ($17.15\times$ Weber~\cite{weber2009anderson}) on $K_4$, $5.23\times$ optimal $\FSD(5)$ on $K_5$, $5.56\times$ optimal $\FSD(6)$ ($4.32\times$ phase-advancing $\FSD(6)$) on $K_6$, $258.2\times$ the CFK Theorem~2 lower bound on $K_7$, $1{,}897.1\times$ on $K_8$, and $3{,}700.77\times$ on $K_9$.
+\end{theorem}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:model} formalizes the rendezvous model, zero-communication phase synchronization, the $k$-phase Bellman renewal system, and the exact scope of the stay-vs-move identity $U_j \equiv n S_j$ (including its explicit failure on \code{MC6\_05}). Section~\ref{sec:collapse} proves the universal Latin-transversal three-way collapse theorem and cell-balanced mean law. Section~\ref{sec:all_m} establishes Kronecker closure and constructs all five base families—culminating in the $2$-orbit twisted family on $L_{2p}$—to prove Theorem~\ref{thm:universal_all_m}. Section~\ref{sec:threshold} proves Theorem~\ref{thm:threshold} and verifies strict survival reduction for $L_{10}$ on $K_{11}$. Section~\ref{sec:agl} proves Theorem~\ref{thm:agl_pencil} and derives the $\Omega(1)$ asymptotic limits. Section~\ref{sec:records} presents the consolidated $K_4$--$K_9$ record certificates and exact moments. Section~\ref{sec:lean_open} documents the standalone Lean~4.36.0 verification architecture, the exact formalization trust boundary, and four open problems.
+
+% =============================================================================
+\section{Model, Zero-Communication Synchronization, and Bellman Renewal}
+\label{sec:model}
+% =============================================================================
+
+\subsection{Symmetric Block Strategies and Zero-Communication Synchronization}
+
+Fix $n \ge 4$ and set $m = n - 1$. Let $V(K_n) = \{0, 1, \dots, m\}$. Without loss of generality, by edge-transitivity of $S_n$ acting on ordered pairs of distinct vertices, we fix the players' home vertices at $h_1 = 0$ and $h_2 = 1$. Each player $i \in \{1, 2\}$ receives a private labeling $\pi_i : \{0, 1, \dots, m\} \to V(K_n)$ with $\pi_i(0) = h_i$, drawn independently and uniformly from the $m!$ bijections mapping $\{1, \dots, m\}$ onto $V(K_n) \setminus \{h_i\}$. (When indexing tour positions by $[m] = \{0, \dots, m-1\}$, we identify local non-home vertex $x \in [m]$ with $x + 1 \in \{1, \dots, m\}$.)
+
+A \emph{$k$-phase cyclic block strategy} ($k \ge 1$) is specified by:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item a probability distribution $\mu$ over a finite collection $\mathcal{T}$ of $k$-tuples of bijections $(t_0, \dots, t_{k-1}) \in S_m^k$ (the \emph{canonical tour schedules}), and
+  \item a vector of phase-dependent stay probabilities $p = (p_0, \dots, p_{k-1}) \in (0, 1)^k$, with $q_j := 1 - p_j$.
+\end{itemize}
+At the start of a cycle (phase $j = 0$), each player independently draws a schedule $a = (t_0^{(a)}, \dots, t_{k-1}^{(a)}) \sim \mu$ and an independent uniform relabeling permutation $\sigma \in S_m$, replacing each $t_j^{(a)}$ by $\sigma \circ t_j^{(a)}$. (Equivalently, $\mathcal{T}$ is $S_m$-symmetrized uniformly, which permits canonicalizing $t_0^{(a)} = \id$ for every $a \in \mathcal{T}$ without changing the distribution of the process.)
+
+Time is partitioned into consecutive $m$-step blocks. In a block while in phase $j \in \{0, \dots, k-1\}$, each player independently chooses \act{stay} with probability $p_j$ (remaining at local vertex $0$ for all $m$ steps) or \act{tour} with probability $q_j = 1 - p_j$ (visiting local vertices $t_j^{(a)}(0), \dots, t_j^{(a)}(m-1)$ in steps $1, \dots, m$, and returning home only conceptually at block boundaries).
+
+\begin{proposition}[Zero-Communication Phase Synchronization]
+\label{prop:sync}
+Under any $k$-phase cyclic block strategy starting from distinct homes $h_1 \ne h_2$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item A $(\act{stay}, \act{stay})$ block never meets (survival probability $1$).
+  \item A $(\act{stay}, \act{tour})$ or $(\act{tour}, \act{stay})$ block meets with probability $1$ within the $m$ steps of the block.
+  \item Consequently, if both players begin a block in the same phase $j$ and do not meet during that block, then both players deduce the joint action with certainty: a player who stayed knows the partner stayed (and remains in phase~$j$ without redrawing its schedule), whereas a player who toured knows the partner toured (and advances to phase $(j+1) \bmod k$, drawing a fresh independent schedule and $S_m$-relabeling whenever $j = k-1$ wraps to~$0$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In a $(\act{stay}, \act{stay})$ block, Player~1 remains at $h_1$ and Player~2 at $h_2 \ne h_1$ for all $m$ steps, so no meeting occurs. In a $(\act{stay}, \act{tour})$ block, Player~1 stays at $h_1$ while Player~2 visits every vertex of $V(K_n) \setminus \{h_2\}$; since $h_1 \in V(K_n) \setminus \{h_2\}$, Player~2 visits $h_1$ at the unique step $s \in \{1, \dots, m\}$ where $\pi_2(t_j^{(b)}(s-1)) = h_1$, causing a meeting at step $s$. The $(\act{tour}, \act{stay})$ case is symmetric. Thus the only surviving joint actions are $(\act{stay}, \act{stay})$ and $(\act{tour}, \act{tour})$, so each player's own action uniquely identifies the partner's action upon non-meeting, maintaining common phase $j$ by induction with zero communication.
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$k$}{k}-Phase Cyclic Bellman Renewal System}
+
+Let $\Omega = S_m \times S_m \times \mathcal{T} \times \mathcal{T}$ denote the space of private labelings and canonical schedule choices $(\pi_1, \pi_2, a, b)$ in a cycle, weighted by the product measure $\nu = \mathrm{Unif}(S_m^2) \otimes \mu \otimes \mu$. (For rational-weighted strategies, we clear denominators to represent $\Omega$ as an integer-weighted finite set with total weight $S_0 \in \Z_{>0}$.) For each $j \in \{0, \dots, k\}$, let $\mathcal{E}_j \subseteq \Omega$ be the event that the two players do \emph{not} meet during phases $0, 1, \dots, j-1$ when executing $(\textsc{tour}, \textsc{tour})$ in each of those phases ($\mathcal{E}_0 = \Omega$). Define the exact cycle moments:
+\begin{align*}
+  S_j &\;=\; \sum_{\omega \in \mathcal{E}_j} w(\omega) \qquad (0 \le j \le k),\\
+  U_j &\;=\; \sum_{\omega \in \mathcal{E}_j} w(\omega)\,\bigl(T_{\mathrm{ST}}^{(j)}(\omega) + T_{\mathrm{TS}}^{(j)}(\omega)\bigr) \qquad (0 \le j \le k-1),\\
+  W_j &\;=\; \sum_{\omega \in \mathcal{E}_j \setminus \mathcal{E}_{j+1}} w(\omega)\,T_{\mathrm{TT}}^{(j)}(\omega) \qquad (0 \le j \le k-1),
+\end{align*}
+where $T_{\mathrm{ST}}^{(j)}(\omega), T_{\mathrm{TS}}^{(j)}(\omega) \in \{1, \dots, m\}$ are the exact meeting steps within a phase-$j$ $(\textsc{stay}, \textsc{tour})$ or $(\textsc{tour}, \textsc{stay})$ block, and $T_{\mathrm{TT}}^{(j)}(\omega) \in \{1, \dots, m\}$ is the first meeting step within a phase-$j$ $(\textsc{tour}, \textsc{tour})$ block when $\omega \in \mathcal{E}_j \setminus \mathcal{E}_{j+1}$.
+
+\begin{proposition}[Cyclic Bellman Renewal Equations]
+\label{prop:bellman}
+Assume $S_j > 0$ for $0 \le j \le k-1$ and $S_k < S_0$. Let $E_j = \E[\tau_{\mathrm{rem}} \mid \text{phase } j,\; \mathcal{E}_j]$ be the expected remaining meeting time upon entering phase $j \in \{0, \dots, k-1\}$ of a cycle. Then $(E_0, \dots, E_{k-1})$ is the unique solution to the linear system
+\begin{equation}
+\label{eq:bellman_linear}
+  (1 - p_j^2)\, S_j\, E_j \;=\; m p_j^2 S_j + p_j q_j U_j + q_j^2 (W_j + m S_{j+1}) + q_j^2 S_{j+1} E_{(j+1) \bmod k}
+  \qquad (0 \le j \le k-1),
+\end{equation}
+and the distinct-start expected meeting time of the strategy is $\Rdist(K_n) = E_0$.
+\end{proposition}
+
+\begin{proof}
+Conditioned on $\mathcal{E}_j$, a $(\textsc{stay}, \textsc{stay})$ block (probability $p_j^2$) reveals no information about $(\pi_1, \pi_2, a, b)$ because no non-home vertices are visited; hence the posterior over $\Omega$ remains $\nu(\cdot \mid \mathcal{E}_j)$, contributing $p_j^2 (m + E_j)$. The $(\textsc{stay}, \textsc{tour})$ and $(\textsc{tour}, \textsc{stay})$ blocks each occur with probability $p_j q_j$ and terminate in the block with combined conditional expectation $p_j q_j (U_j / S_j)$. A $(\textsc{tour}, \textsc{tour})$ block (probability $q_j^2$) terminates in phase $j$ with weighted step sum $W_j / S_j$, or survives into $\mathcal{E}_{j+1}$ with probability $S_{j+1}/S_j$, incurring $m$ steps plus expected remaining time $E_{(j+1) \bmod k}$ (with $j = k - 1 \to 0$ being an exact renewal point because fresh independent $(\sigma, a)$ and $(\sigma', b)$ are sampled). Subtracting $p_j^2 E_j$ and multiplying by $S_j$ yields~\eqref{eq:bellman_linear}.
+
+For uniqueness, rewrite~\eqref{eq:bellman_linear} as $E_j = c_j + \alpha_j E_{(j+1) \bmod k}$ with $\alpha_j = \frac{q_j^2 S_{j+1}}{(1 - p_j^2) S_j} = \frac{q_j}{1 + p_j}\frac{S_{j+1}}{S_j}$. Since $0 < p_j < 1$ implies $0 < \frac{q_j}{1+p_j} < 1$ and $S_k \le S_0$, the cycle contraction factor satisfies
+\[
+  \prod_{j=0}^{k-1} \alpha_j \;=\; \frac{S_k}{S_0} \prod_{j=0}^{k-1} \frac{1 - p_j}{1 + p_j} \;<\; 1,
+\]
+so $1 - \prod_{j=0}^{k-1} \alpha_j > 0$ and~\eqref{eq:bellman_linear} admits a unique positive solution. Clearing rational denominators $p_j = a_j / b_j$ gives a pure integer linear system verified algebraically inside Lean.
+\end{proof}
+
+In the special case $k = 1$ (Anderson--Weber $\AW(n)$), $U_0 / S_0 = 2 \cdot \frac{m+1}{2} = n$, so~\eqref{eq:bellman_linear} collapses to the single-variable formula
+\begin{equation}
+\label{eq:aw_formula}
+  R_{\AW}(n; p) \;=\; \frac{m p^2 + n p(1-p) + (1-p)^2 \bigl(w_1(m) + m s_1(m)\bigr)}{1 - p^2 - (1-p)^2 s_1(m)},
+\end{equation}
+where $s_1(m) = S_1 / S_0 = \frac{1}{m!} \sum_{r=0}^{m-1} (-1)^r \binom{m-1}{r}(m-r)!$ and $w_1(m) = W_0 / S_0$ are the exact single-tour survival probability and conditional meeting-step sum. Minimizing~\eqref{eq:aw_formula} over $p \in (0, 1)$ yields $R_{\AW}(n) = \min_{p \in (0,1)} R_{\AW}(n; p)$, attained at a unique algebraic point $p^*_{\AW}(n) \in (0, 1)$.
+
+\subsection{Exact Scope of the Stay-vs-Move Identity \texorpdfstring{$U_j \equiv n S_j$}{Uj = n Sj}}
+
+A notable subtlety arises in evaluating $U_j$ for phases $j \ge 1$. Unconditionally at phase $j = 0$, each player's tour visits the partner's home at a uniformly random step in $\{1, \dots, m\}$, giving $\E[T_{\mathrm{ST}}^{(0)} + T_{\mathrm{TS}}^{(0)}] = 2 \cdot \frac{m+1}{2} = m + 1 = n$, so $U_0 = n S_0$ always holds. At later phases $j \ge 1$, however, conditioning on the non-meeting event $\mathcal{E}_j$ can bias the distribution of the home-visit step $T_{\mathrm{ST}}^{(j)}$ unless the strategy family enjoys an appropriate symmetry.
+
+\begin{proposition}[Shift-Invariance Criterion for $U_j = n S_j$]
+\label{prop:uj_identity}
+Assume canonicalized schedules $t_0^{(a)} = \id$ for all $a \in \mathcal{T}$, and write $s_r^{(a)} := (t_r^{(a)})^{-1}$ for $1 \le r \le k-1$. Suppose there exists a finite group $G$ acting transitively on the step index set $[m]$ (e.g., cyclic addition $s \mapsto s + c \bmod m$ or field translation $s \mapsto s + c$ in $\F_q$) such that for each $g \in G$, there is a measure-preserving bijection $\Phi_g : \mathcal{T} \to \mathcal{T}$ satisfying
+\begin{align*}
+  t_r^{(\Phi_g(a))}(s) &\;=\; t_r^{(a)}\bigl(g^{-1} \cdot s\bigr)
+  \quad\Longleftrightarrow\quad
+  s_r^{(\Phi_g(a))}(y) \;=\; g \cdot s_r^{(a)}(y) \\
+  &\qquad\text{for all } 1 \le r \le k-1,\; s, y \in [m],\; a \in \mathcal{T}.
+\end{align*}
+Then for every $0 \le j \le k-1$,
+\begin{equation}
+\label{eq:uj_exact}
+  U_j \;=\; n\, S_j.
+\end{equation}
+In particular, \eqref{eq:uj_exact} holds identically for every $k$-phase affine pencil $\AGL(1, \F_q)$ (via simultaneous translation $(v_1, v_2) \mapsto (v_1 + c, v_2 + c)$) and for every shift-closed family of $\Z_m$-orthomorphisms. (For our $K_4$ $28$-sequence family, $U_j = 4 S_j$ for $0 \le j \le 3$ is verified directly over all $46{,}656$ tuples inside Lean.)
+\end{proposition}
+
+\begin{proof}
+For $j = 0$, $U_0 = n S_0$ holds unconditionally as noted above. Fix $j \in \{1, \dots, k-1\}$, and consider the measure-preserving action on $\Omega = S_m \times S_m \times \mathcal{T} \times \mathcal{T}$ sending $(\pi_1, \pi_2, a, b)$ to $(\pi_1, \pi_2, \Phi_g(a), \Phi_g(b))$ while holding $(\pi_1, \pi_2)$ fixed. Because $t_0 = \id$ is unchanged and, for every $1 \le r \le k-1$, the relative transition satisfies
+\[
+  \tau_r^{(\Phi_g(a), \Phi_g(b))}(y)
+  \;=\; t_r^{(\Phi_g(b))}\!\bigl(s_r^{(\Phi_g(a))}(y)\bigr)
+  \;=\; t_r^{(b)}\!\bigl(g^{-1} \cdot (g \cdot s_r^{(a)}(y))\bigr)
+  \;=\; \tau_r^{(a, b)}(y),
+\]
+the entire forbidden bipartite graph $H_{a,b}$ and deleted board $H_{a,b}^-(x_1^*, x_2^*)$ are pointwise invariant under $g \in G$; hence the survival event $\mathcal{E}_j$ is preserved identically. Meanwhile, in phase $j \ge 1$, Player~2 visits $h_1$ (private label $x_2^*$) at $0$-based step $s = s_j^{(b)}(x_2^*) \in [m]$ (and symmetrically Player~1 visits $h_2$ at $s_j^{(a)}(x_1^*)$), which under $(\Phi_g(a), \Phi_g(b))$ shifts to $g \cdot s_j^{(b)}(x_2^*)$ and $g \cdot s_j^{(a)}(x_1^*)$. Averaging over the transitive action of $G$ makes $T_{\mathrm{ST}}^{(j)}$ and $T_{\mathrm{TS}}^{(j)}$ each uniformly distributed on $\{1, \dots, m\}$ conditional on $\mathcal{E}_j$, giving $\E[T_{\mathrm{ST}}^{(j)} + T_{\mathrm{TS}}^{(j)} \mid \mathcal{E}_j] = 2 \cdot \frac{m+1}{2} = n$, i.e., $U_j = n S_j$.
+
+For $\AGL(1, \F_q)$, $s_{r}^{(u, v)}(y) = (u + \mu_{r-1}) y + v$ ($r \ge 1$), so translating $(v_1, v_2) \mapsto (v_1 + c, v_2 + c)$ satisfies $s_r^{(u, v + c)}(y) = s_r^{(u, v)}(y) + c$ (leaving $v_1 - v_2$ and every $\tau_r(y) = ((u_1 + \mu_{r-1})y + v_1 - v_2)/(u_2 + \mu_{r-1})$ identically invariant). Similarly, for shift-closed $\Z_m$-orthomorphisms, replacing $s_1(y)$ by $s_1(y) + c \bmod m$ shifts $s_2(y) = y + s_1(y)$ by $+c \bmod m$ as well.
+\end{proof}
+
+\begin{remark}[Explicit Failure of $U_2 = n S_2$ on Non-Group Latin Squares]
+\label{rem:mc6_u2_failure}
+The shift-invariance hypothesis in Proposition~\ref{prop:uj_identity} cannot be omitted. For our $K_7$ ($m = 6$) strategy built from the non-group Euler square \code{MC6\_05} (Section~\ref{sec:all_m}), $U_0 = 7 S_0 = 17{,}418{,}240$ and $U_1 = 7 S_1 = 7{,}475{,}328$ hold, but at phase~$2$ exhaustive enumeration over all $2{,}488{,}320$ $S_5$-reduced tuples yields
+\[
+  U_2 \;=\; 3{,}264{,}384 \;=\; 7 S_2 - 1{,}200 \;\ne\; 3{,}265{,}584 \;=\; 7 S_2
+\]
+($U_2 / S_2 \approx 6.997428 < 7$). Because \code{MC6\_05} has no transitive step-shift automorphism preserving all $24$ transversals, surviving phases~$0$ and~$1$ slightly biases the phase-$2$ home-visit step toward earlier steps. Our $K_7$ Lean certificate and Python verifier use the exact integer $U_2 = 3{,}264{,}384$, avoiding any unverified $U_j = n S_j$ assumption.
+\end{remark}
+
+\subsection{Forbidden Bipartite Graph and Rook-Polynomial Formulation}
+
+Fix a schedule pair $(a, b) \in \mathcal{T}^2$ with canonicalized $t_0^{(a)} = t_0^{(b)} = \id$, and let $\tau_j = t_j^{(b)} \circ (t_j^{(a)})^{-1}$ for $0 \le j \le k-1$. Let $x_1^* = \pi_1^{-1}(h_2) \in [m]$ and $x_2^* = \pi_2^{-1}(h_1) \in [m]$ denote the private labels of the partner's home vertex. Define the bijection $\sigma : [m] \to [m]$ by $\sigma(x) = \pi_2^{-1}(\pi_1(x))$ for $x \ne x_1^*$ and $\sigma(x_1^*) = x_2^*$. As $(\pi_1, \pi_2)$ varies uniformly over $S_m^2$, the triple $(x_1^*, x_2^*, \sigma)$ is uniform over all triples with $\sigma(x_1^*) = x_2^*$ (equivalently, $(x_1^*, x_2^*)$ is uniform in $[m]^2$ and $\sigma^- := \sigma|_{[m]\setminus\{x_1^*\}}$ is a uniform bijection $[m]\setminus\{x_1^*\} \to [m]\setminus\{x_2^*\}$).
+
+In phase $j$ at step $s \in [m]$, the players meet if and only if $\pi_1(t_j^{(a)}(s)) = \pi_2(t_j^{(b)}(s))$. Since $\pi_1(x) \in V \setminus \{h_1\}$ and $\pi_2(y) \in V \setminus \{h_2\}$, they can meet only at a common vertex in $V \setminus \{h_1, h_2\}$, i.e., $x := t_j^{(a)}(s) \ne x_1^*$ and $\sigma(x) = t_j^{(b)}(s) = \tau_j(x)$. Therefore, conditional on $(a, b, x_1^*, x_2^*)$, the players survive all $k$ phases if and only if the $(m-1)$-bijection $\sigma^-$ avoids every edge of the deleted forbidden bipartite board
+\begin{equation}
+\label{eq:deleted_board}
+  H_{a,b}^-(x_1^*, x_2^*) \;:=\; H_{a,b} \cap \bigl(([m] \setminus \{x_1^*\}) \times ([m] \setminus \{x_2^*\})\bigr),
+\end{equation}
+where $H_{a,b}$ is defined in~\eqref{eq:forb_graph_def}. By the classical rook-polynomial inclusion-exclusion formula (Riordan~\cite{riordan1958introduction}),
+\begin{equation}
+\label{eq:rook_formula}
+  \Prob\bigl[\mathcal{E}_k \mid a, b, x_1^*, x_2^*\bigr]
+  \;=\; \frac{1}{(m-1)!} \sum_{d=0}^{m-1} (-1)^d\, r_d\bigl(H_{a,b}^-(x_1^*, x_2^*)\bigr)\, (m - 1 - d)!,
+\end{equation}
+where $r_d(B)$ counts the number of $d$-matchings (placements of $d$ non-attacking rooks) in the bipartite board $B$. Averaging~\eqref{eq:rook_formula} over $(x_1^*, x_2^*) \in [m]^2$ and $(a, b) \sim \mu \otimes \mu$ determines $S_k / S_0$ exactly—providing an independent polynomial-time (in $m$, via bitmask DP over small $m$) cross-check against full tuple enumeration.
+
+% =============================================================================
+\section{Universal Latin-Transversal Three-Way Collapse}
+\label{sec:collapse}
+% =============================================================================
+
+We now prove that \emph{any} Latin square of \emph{any} order $m \ge 1$ automatically enforces exact three-way fixed-point collapse on pairs of its transversals, requiring no underlying group or field structure.
+
+\begin{definition}[Latin Square, Transversal, and Cell-Balanced Family]
+\label{def:latin_family}
+A \emph{Latin square} of order $m \ge 1$ is a binary operation $L : [m] \times [m] \to [m]$ such that:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+  \item \emph{Row-injectivity:} $L(y, x_1) = L(y, x_2) \implies x_1 = x_2$ for all $y, x_1, x_2 \in [m]$;
+  \item \emph{Column-injectivity:} $L(y_1, x) = L(y_2, x) \implies y_1 = y_2$ for all $y_1, y_2, x \in [m]$.
+\end{enumerate}
+A \emph{transversal} of $L$ is a bijection $s_1 : [m] \to [m]$ such that the induced map $s_2 : [m] \to [m]$ given by $s_2(y) := L(y, s_1(y))$ is also a bijection. We write $t_1 := s_1^{-1}$ and $t_2 := s_2^{-1}$ for their inverses, so that each transversal $a$ defines a canonical $3$-phase tour schedule $(t_0^{(a)}, t_1^{(a)}, t_2^{(a)}) = (\id, (s_1^{(a)})^{-1}, (s_2^{(a)})^{-1})$.
+
+A \emph{cell-balanced Latin-transversal family} $(L, \mathcal{T}, c)$ of order $m$ consists of a Latin square $L$ of order $m$, a nonempty finite list (multiset) $\mathcal{T}$ of transversals of $L$, and an integer $c \ge 1$ such that $|\mathcal{T}| = m c$ and every cell $(y, x) \in [m]^2$ is covered exactly $c$ times:
+\[
+  \operatorname{cellCount}(\mathcal{T}, y, x) \;:=\; \bigl|\{i \in [|\mathcal{T}|] : s_1^{(\mathcal{T}_i)}(y) = x\}\bigr| \;=\; c.
+\]
+Equivalently, sampling an index uniformly from $\mathcal{T}$ induces a rational-weighted probability distribution $\mu$ on distinct transversals of $L$ such that $\Prob_{a \sim \mu}[s_1^{(a)}(y) = x] = 1/m$ for every $(y, x) \in [m]^2$.
+\end{definition}
+
+When $L(y, x) = y + x$ is the Cayley table of a finite group $(G, +)$, a transversal $s_1$ is precisely a \emph{complete mapping} (or equivalently $s_2(y) = y + s_1(y)$ is an \emph{orthomorphism}; see Hall and Paige~\cite{hall1955complete} and Evans~\cite{evans2018orthogonal}). Crucially, Definition~\ref{def:latin_family} applies equally to \emph{non-group} Latin squares (Wanless~\cite{wanless2011transversals}), which unlocks orders such as $m = 6$ where no group admits a complete mapping.
+
+\begin{theorem}[Universal Three-Way Collapse; Lean: \code{latin\_three\_way\_collapse}]
+\label{thm:three_way_collapse}
+Let $L$ be any Latin square of order $m \ge 1$, and let $a, b$ be any two transversals of $L$ (not necessarily distinct). Set $\tau_1 = t_1^{(b)} \circ s_1^{(a)}$ and $\tau_2 = t_2^{(b)} \circ s_2^{(a)}$. Then for every $y \in [m]$, the following four conditions are equivalent:
+\begin{equation}
+\label{eq:four_equiv}
+  \tau_1(y) = y \;\Longleftrightarrow\; \tau_2(y) = y \;\Longleftrightarrow\; \tau_1(y) = \tau_2(y) \;\Longleftrightarrow\; s_1^{(a)}(y) = s_1^{(b)}(y).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $y \in [m]$. We prove the equivalences directly from the defining bijections and the Latin axioms.
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{$\tau_1(y) = y \iff s_1^{(a)}(y) = s_1^{(b)}(y)$:} Since $t_1^{(b)} = (s_1^{(b)})^{-1}$, applying $s_1^{(b)}$ to both sides of $t_1^{(b)}(s_1^{(a)}(y)) = y$ gives $s_1^{(a)}(y) = s_1^{(b)}(y)$, and conversely.
+  \item \emph{$\tau_2(y) = y \iff s_1^{(a)}(y) = s_1^{(b)}(y)$:} Applying $s_2^{(b)}$ to $t_2^{(b)}(s_2^{(a)}(y)) = y$ gives $s_2^{(a)}(y) = s_2^{(b)}(y)$, i.e., $L(y, s_1^{(a)}(y)) = L(y, s_1^{(b)}(y))$. By \emph{row-injectivity} of $L$, this holds if and only if $s_1^{(a)}(y) = s_1^{(b)}(y)$.
+  \item \emph{$\tau_1(y) = y \implies \tau_1(y) = \tau_2(y)$:} Immediate from the first two equivalences, since both sides equal $y$.
+  \item \emph{$\tau_1(y) = \tau_2(y) \implies \tau_1(y) = y$:} Suppose $\tau_1(y) = \tau_2(y) =: z \in [m]$. From $t_1^{(b)}(s_1^{(a)}(y)) = z$ we obtain $s_1^{(a)}(y) = s_1^{(b)}(z)$, and from $t_2^{(b)}(s_2^{(a)}(y)) = z$ we obtain
+  \[
+    L\bigl(y, s_1^{(a)}(y)\bigr) \;=\; s_2^{(a)}(y) \;=\; s_2^{(b)}(z) \;=\; L\bigl(z, s_1^{(b)}(z)\bigr) \;=\; L\bigl(z, s_1^{(a)}(y)\bigr).
+  \]
+  By \emph{column-injectivity} of $L$ in column $x = s_1^{(a)}(y)$, it follows that $y = z = \tau_1(y)$. \qedhere
+\end{itemize}
+\end{proof}
+
+Notice the exact division of labor in Theorem~\ref{thm:three_way_collapse}: row-injectivity forces phases~$1$ and~$2$ to share the exact same fixed points, while column-injectivity forbids \emph{any} off-fixed-point collision $\tau_1(y) = \tau_2(y) \ne y$.
+
+\begin{corollary}[Pointwise Forbidden Degree and Pairwise Edge Law; Lean: \code{latin\_exact\_forb\_edges}]
+\label{cor:forb_edges}
+Under the hypotheses of Theorem~\ref{thm:three_way_collapse}, for every $y \in [m]$ the out-degree of $y$ in $H_{a,b} = \{(y, y), (y, \tau_1(y)), (y, \tau_2(y))\}$ is
+\[
+  \deg_{H_{a,b}}(y) \;=\; \bigl|\{y,\, \tau_1(y),\, \tau_2(y)\}\bigr| \;=\;
+  \begin{cases}
+    1, & \text{if } s_1^{(a)}(y) = s_1^{(b)}(y),\\
+    3, & \text{if } s_1^{(a)}(y) \ne s_1^{(b)}(y).
+  \end{cases}
+\]
+Summing over $y \in [m]$ yields the exact pairwise forbidden-edge identity (holding for all pairs, including self-pairs $a = b$ where $\eqc(a,a) = m$ and $|E(H_{a,a})| = m$):
+\begin{equation}
+\label{eq:edge_law}
+  |E(H_{a,b})| + 2\,\eqc\bigl(s_1^{(a)}, s_1^{(b)}\bigr) \;=\; 3m.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+If $s_1^{(a)}(y) = s_1^{(b)}(y)$, Theorem~\ref{thm:three_way_collapse} gives $\tau_1(y) = \tau_2(y) = y$, so $|\{y, \tau_1(y), \tau_2(y)\}| = 1$. If $s_1^{(a)}(y) \ne s_1^{(b)}(y)$, Theorem~\ref{thm:three_way_collapse} gives $\tau_1(y) \ne y$, $\tau_2(y) \ne y$, and $\tau_1(y) \ne \tau_2(y)$, so $|\{y, \tau_1(y), \tau_2(y)\}| = 3$. Therefore $\deg_{H_{a,b}}(y) + 2\,\ind_{s_1^{(a)}(y) = s_1^{(b)}(y)} = 3$, and summing over $y \in [m]$ gives~\eqref{eq:edge_law}.
+\end{proof}
+
+\begin{theorem}[Cell-Balanced Exact Mean Identity; Lean: \code{cell\_balanced\_exact\_mean\_edges}]
+\label{thm:cell_balanced_mean}
+Let $(L, \mathcal{T}, c)$ be any cell-balanced Latin-transversal family of order $m \ge 1$. Then
+\begin{equation}
+\label{eq:sum_eq_exact}
+  \sum_{a, b \in \mathcal{T}} \eqc\bigl(s_1^{(a)}, s_1^{(b)}\bigr) \;=\; |\mathcal{T}|^2,
+  \qquad\text{and}\qquad
+  \sum_{a, b \in \mathcal{T}} |E(H_{a,b})| \;=\; |\mathcal{T}|^2 (3m - 2).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Interchanging the sums over $(a, b) \in \mathcal{T}^2$ and cells $(y, x) \in [m]^2$ gives
+\[
+  \sum_{a, b \in \mathcal{T}} \eqc\bigl(s_1^{(a)}, s_1^{(b)}\bigr)
+  \;=\; \sum_{y \in [m]} \sum_{x \in [m]} \bigl(\operatorname{cellCount}(\mathcal{T}, y, x)\bigr)^2
+  \;=\; \sum_{y \in [m]} \sum_{x \in [m]} c^2 \;=\; m^2 c^2 \;=\; |\mathcal{T}|^2.
+\]
+Summing~\eqref{eq:edge_law} over all $|\mathcal{T}|^2$ pairs $(a, b) \in \mathcal{T}^2$ then yields
+\[
+  \sum_{a, b \in \mathcal{T}} |E(H_{a,b})| \;=\; 3m|\mathcal{T}|^2 - 2\sum_{a, b \in \mathcal{T}} \eqc\bigl(s_1^{(a)}, s_1^{(b)}\bigr) \;=\; |\mathcal{T}|^2 (3m - 2). \qedhere
+\]
+\end{proof}
+
+Notice that by Cauchy--Schwarz, for \emph{any} distribution $\mu$ on transversals of $L$,
+\[
+  \E_{a, b \sim \mu}\bigl[\eqc(s_1^{(a)}, s_1^{(b)})\bigr]
+  \;=\; \sum_{y, x \in [m]} \Prob\bigl[s_1^{(a)}(y) = x\bigr]^2 \;\ge\; \frac{1}{m^2}\left(\sum_{y,x} \Prob\bigl[s_1^{(a)}(y) = x\bigr]\right)^2 \;=\; 1,
+\]
+with equality \emph{if and only if} $\mu$ is cell-balanced ($\Prob[s_1^{(a)}(y) = x] = 1/m$ for all $(y, x)$). Consequently, $3m - 2$ is the \emph{exact global maximum} of $\E[|E(H_{a,b})|]$ achievable by any symmetric $3$-phase Latin-transversal strategy of order $m$.
+
+% =============================================================================
+\section{Constructive Coverage of All Orders \texorpdfstring{$m \ge 3$}{m >= 3}}
+\label{sec:all_m}
+% =============================================================================
+
+To establish Theorem~\ref{thm:universal_all_m} for every $m \ge 3$, we prove Kronecker product closure and construct five explicit base families covering every arithmetic progression modulo~$4$.
+
+\subsection{Kronecker Product Closure}
+
+\begin{lemma}[Kronecker Closure; Lean: \code{kronecker\_cell\_balanced}]
+\label{lem:kronecker}
+If $(L_1, \mathcal{T}_1, c_1)$ is a cell-balanced Latin-transversal family of order $m_1 \ge 1$ and $(L_2, \mathcal{T}_2, c_2)$ is one of order $m_2 \ge 1$, then their Kronecker product $(L_1 \otimes L_2,\; \mathcal{T}_1 \otimes \mathcal{T}_2,\; c_1 c_2)$ on $[m_1] \times [m_2] \cong [m_1 m_2]$, defined by
+\begin{align*}
+  (L_1 \otimes L_2)\bigl((y_1, y_2), (x_1, x_2)\bigr) &\;=\; \bigl(L_1(y_1, x_1),\; L_2(y_2, x_2)\bigr), \\
+  \bigl(s_1^{(a)} \otimes s_1^{(b)}\bigr)(y_1, y_2) &\;=\; \bigl(s_1^{(a)}(y_1),\; s_1^{(b)}(y_2)\bigr),
+\end{align*}
+is a cell-balanced Latin-transversal family of order $m_1 m_2$ with multiplicity $c_1 c_2$ and $|\mathcal{T}_1 \otimes \mathcal{T}_2| = m_1 m_2 c_1 c_2$.
+\end{lemma}
+
+\begin{proof}
+Row- and column-injectivity of $L_1 \otimes L_2$ hold coordinatewise. For any $a \in \mathcal{T}_1$ and $b \in \mathcal{T}_2$, both $s_1^{(a)} \otimes s_1^{(b)}$ and its induced map $(L_1 \otimes L_2)((y_1, y_2), (s_1^{(a)}(y_1), s_1^{(b)}(y_2))) = (s_2^{(a)}(y_1), s_2^{(b)}(y_2))$ are Cartesian products of bijections, hence bijections with explicit coordinatewise inverses. Finally, for every cell $((y_1, y_2), (x_1, x_2))$,
+\[
+  \operatorname{cellCount}\bigl(\mathcal{T}_1 \otimes \mathcal{T}_2,\, (y_1, y_2),\, (x_1, x_2)\bigr)
+  \;=\; \operatorname{cellCount}(\mathcal{T}_1, y_1, x_1) \cdot \operatorname{cellCount}(\mathcal{T}_2, y_2, x_2)
+  \;=\; c_1 c_2. \qedhere
+\]
+\end{proof}
+
+\subsection{Base Families for Odd \texorpdfstring{$m$}{m}, \texorpdfstring{$m = 4$}{m = 4}, \texorpdfstring{$m = 6$}{m = 6}, and \texorpdfstring{$m = 8$}{m = 8}}
+
+\begin{proposition}[Four Elementary Base Families]
+\label{prop:four_bases}
+Cell-balanced Latin-transversal families exist for:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{All odd $m = 2r + 1 \ge 3$ (\code{oddCellBalanced}, $c = 1$):} On the cyclic Latin square $L(y, x) = (y + x) \bmod m$, the $m$ shift maps $s_1^{(d)}(y) = (y + d) \bmod m$ ($d \in [m]$) yield $s_2^{(d)}(y) = (2y + d) \bmod m$, which is bijective because $\gcd(2, m) = 1$, and cover every cell $(y, x)$ once (uniquely at $d = (x - y) \bmod m$).
+  \item \emph{Order $m = 4$ (\code{f4CellBalanced}, $c = 1$):} On the additive table $L(y, x) = y + x$ of $\F_4 = \F_2[\alpha]/(\alpha^2 + \alpha + 1)$, the $4$ affine maps $s_1^{(d)}(y) = \alpha y + d$ ($d \in \F_4$) yield $s_2^{(d)}(y) = (\alpha + 1)y + d = \alpha^2 y + d$, covering every cell once.
+  \item \emph{Order $m = 6$ (\code{mc6\_05\_CellBalanced}, $c = 4$, Euler's non-MOLS order):} Although no pair of mutually orthogonal Latin squares of order~$6$ exists (Tarry~\cite{tarry1900probleme}; cf.\ Bose, Shrikhande, and Parker~\cite{bose1960further}) and neither group of order~$6$ admits a complete mapping (Hall and Paige~\cite{hall1955complete}; cf.\ Wilcox~\cite{wilcox2009reduction} and Evans~\cite{evans2009admissibility}), the explicit $6 \times 6$ non-group Latin square \code{MC6\_05} (from the $12$ main classes of order~$6$; McKay and Wanless~\cite{mckay2005number}),
+  \begin{equation}
+  \label{eq:mc6_05_matrix}
+    L_{\text{\code{MC6\_05}}} \;=\;
+    \begin{pmatrix}
+      0 & 1 & 2 & 3 & 4 & 5 \\
+      1 & 0 & 3 & 4 & 5 & 2 \\
+      2 & 3 & 0 & 5 & 1 & 4 \\
+      3 & 4 & 5 & 0 & 2 & 1 \\
+      4 & 5 & 1 & 2 & 0 & 3 \\
+      5 & 2 & 4 & 1 & 3 & 0
+    \end{pmatrix},
+  \end{equation}
+  admits $24$ distinct transversals (listed in Table~\ref{tab:mc6_05_trans}) covering every cell $(y, x) \in [6]^2$ exactly $c = 4$ times, giving $\sum_{a,b} |E(H_{a,b})| = 24^2 \cdot 16 = 9{,}216$.
+  \item \emph{Order $m = 8$ (\code{f8CellBalanced}, $c = 6$):} On the additive table of $\F_8 = \F_2[x]/(x^3 + x + 1)$, the $48$ affine transversals $s_1^{(u, v)}(y) = u y + v$ with $u \in \F_8 \setminus \{0, 1\}$ and $v \in \F_8$ yield $s_2^{(u, v)}(y) = (u + 1) y + v$ (bijective since $u \notin \{0, 1\}$), covering every cell $(y, x)$ exactly $c = 6$ times with $\sum_{a,b} |E(H_{a,b})| = 48^2 \cdot 22 = 50{,}688$.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\caption{The $24$ distinct transversals $s_1 = [s_1(0), \dots, s_1(5)]$ of the non-group Latin square \code{MC6\_05} in~\eqref{eq:mc6_05_matrix}, covering every cell $(y, x) \in [6]^2$ exactly $c = 4$ times (verified in Lean~4.36.0 via \code{mc6\_05\_CellBalanced} and \code{mc6\_05\_trans\_nodup}).}
+\label{tab:mc6_05_trans}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$[0,2,5,4,1,3]$ & $[0,3,4,2,5,1]$ & $[0,4,1,5,3,2]$ & $[0,5,3,1,2,4]$ \\
+$[1,2,3,4,0,5]$ & $[1,3,2,4,5,0]$ & $[1,4,0,3,5,2]$ & $[1,5,3,0,4,2]$ \\
+$[2,0,5,3,1,4]$ & $[2,1,3,5,0,4]$ & $[2,3,1,5,4,0]$ & $[2,3,4,0,1,5]$ \\
+$[3,0,5,2,4,1]$ & $[3,1,5,4,2,0]$ & $[3,4,0,1,2,5]$ & $[3,4,2,5,0,1]$ \\
+$[4,0,1,2,3,5]$ & $[4,1,0,2,5,3]$ & $[4,5,1,3,2,0]$ & $[4,5,2,0,1,3]$ \\
+$[5,0,2,1,3,4]$ & $[5,1,4,0,3,2]$ & $[5,2,0,1,4,3]$ & $[5,2,4,3,0,1]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Twisted \texorpdfstring{$L_{2p}$}{L2p} Two-Orbit Construction for All Odd Primes \texorpdfstring{$p \ge 5$}{p >= 5}}
+
+Lemma~\ref{lem:kronecker} and Proposition~\ref{prop:four_bases} already cover every odd $m \ge 3$, every $m$ divisible by $4$ (since $4, 8$ and $4q$ for $q \ge 3$ induct downward), and every $m \equiv 6 \pmod{12}$ (as $6 \cdot \text{odd}$). The remaining congruence classes are the orders $m = 2p \cdot q$ where $p \ge 5$ is an odd prime and $q \ge 1$ is odd. Because no finite group of order $2p$ has a non-cyclic Sylow $2$-subgroup, the Hall--Paige theorem~\cite{hall1955complete} rules out \emph{all} group-based Latin squares of order $2p$. We therefore construct a twisted non-group Latin square $L_{2p}$ whose large autotopism group produces a cell-balanced $2$-orbit family for every odd prime $p \ge 5$.
+
+\begin{theorem}[Twisted $L_{2p}$ Cell-Balanced Family; Lean: \code{twisted\_2p\_cell\_balanced}]
+\label{thm:twisted_2p}
+Let $p = 2k + 1 \ge 5$ ($k \ge 2$) be an odd prime, and identify $[2p]$ with $\F_2 \times \Z_p$ via $(b, x) \leftrightarrow b p + x$. Define $L_{2p} : (\F_2 \times \Z_p)^2 \to \F_2 \times \Z_p$ by
+\begin{equation}
+\label{eq:twisted_latin_def}
+  L_{2p}\bigl((b_1, x),\; (b_2, y)\bigr) \;=\; \bigl(b_1 \oplus b_2 \oplus \ind_{x = y},\;\; x + y \bmod p\bigr).
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item $L_{2p}$ is a Latin square of order $2p$.
+  \item The group $G_p := \Z_p^\times \times \Z_p \times \F_2 \times \F_2$ of order $4p(p-1)$ acts on $L_{2p}$ by autotopisms: for $g = (u, c, d_1, d_2) \in G_p$, defining
+  \[
+    \alpha_g(b, x) = (b \oplus d_1,\; ux + c), \quad
+    \beta_g(b, y) = (b \oplus d_2,\; uy + c), \quad
+    \gamma_g(b, z) = (b \oplus d_1 \oplus d_2,\; uz + 2c)
+  \]
+  (with second coordinates modulo $p$) satisfies $L_{2p}(\alpha_g(i), \beta_g(j)) = \gamma_g(L_{2p}(i, j))$ for all $i, j \in \F_2 \times \Z_p$. Moreover, $G_p$ partitions the $(2p)^2$ cells of $L_{2p}$ into exactly two orbits: the \emph{diagonal orbit} $\mathcal{D} = \{((b_1, x), (b_2, y)) : x = y\}$ of size $4p$, and the \emph{off-diagonal orbit} $\mathcal{O} = \{((b_1, x), (b_2, y)) : x \ne y\}$ of size $4p(p-1)$.
+  \item $L_{2p}$ admits two explicit base transversals:
+  \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item $T_1$, defined for $x \in \{0, 1, \dots, 2k\}$ by
+    \begin{align*}
+      s_1^{(T_1)}(0, x) &\;=\;
+      \begin{cases}
+        (0, 0), & x = 0,\\
+        (1, x - 1), & 1 \le x \le k,\\
+        (0, x - k), & k + 1 \le x \le 2k,
+      \end{cases} \\
+      s_1^{(T_1)}(1, x) &\;=\;
+      \begin{cases}
+        (0, 2k), & x = 0,\\
+        (1, x + k - 1), & 1 \le x \le k + 1,\\
+        (0, x - 1), & k + 2 \le x \le 2k,
+      \end{cases}
+    \end{align*}
+    which intersects $\mathcal{D}$ in \emph{exactly $1$ cell} (namely $((0, 0), (0, 0))$) and $\mathcal{O}$ in $2p - 1$ cells; its $G_p$-orbit $\Orb(T_1)$ has trivial stabilizer and consists of $4p(p-1)$ distinct transversals.
+    \item $T_p$, defined by $s_1^{(T_p)}(0, x) = (0, x)$ and $s_1^{(T_p)}(1, x) = (1, (x + 1) \bmod p)$, which intersects $\mathcal{D}$ in \emph{exactly $p$ cells} and $\mathcal{O}$ in $p$ cells; its $G_p$-orbit $\Orb(T_p)$ has stabilizer of order $p$ (the additive shifts $(1, c, 0, 0)$) and consists of $4(p-1)$ distinct transversals, disjoint from $\Orb(T_1)$.
+  \end{itemize}
+  \item Define the rational-weighted probability distribution $\mu_p$ on the disjoint union $\Orb(T_1) \sqcup \Orb(T_p)$ (of $4(p+1)(p-1)$ distinct transversals) that assigns total weight $\frac{p-2}{p-1}$ uniformly to $\Orb(T_1)$ (weight $\frac{p-2}{4p(p-1)^2}$ per transversal) and total weight $\frac{1}{p-1}$ uniformly to $\Orb(T_p)$ (weight $\frac{1}{4(p-1)^2}$ per transversal). Equivalently, as an integer-multiplicity list $\mathcal{T}_p$ of length $4p(p-1)^2$ formed by $(p-2)$ copies of $G_p \cdot T_1$ plus one copy of $G_p \cdot T_p$, $(L_{2p}, \mathcal{T}_p, 2(p-1)^2)$ is cell-balanced with uniform multiplicity $c = 2(p-1)^2$, exact mean forbidden edges $6p - 2$, and self-repeat probability
+  \begin{equation}
+  \label{eq:tw_repeat}
+  \begin{aligned}
+    \Prob_{a, b \sim \mu_p}[a = b]
+    &\;=\; 4p(p-1)\!\left(\frac{p-2}{4p(p-1)^2}\right)^{\!2} + 4(p-1)\!\left(\frac{1}{4(p-1)^2}\right)^{\!2} \\
+    &\;=\; \frac{(p-2)^2 + p}{4p(p-1)^3}
+    \;=\; \frac{1}{4p^2} + O(p^{-3}).
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} Fixing $(b_1, x)$, the second coordinate $x + y \bmod p$ uniquely determines $y$, after which $b_1 \oplus b_2 \oplus \ind_{x=y}$ uniquely determines $b_2$; column-injectivity is identical by symmetry in $(b_1, x)$ and $(b_2, y)$.
+
+\emph{(ii)} For $g = (u, c, d_1, d_2) \in G_p$, since $u \in \Z_p^\times$, we have $ux + c \equiv uy + c \pmod p \iff x \equiv y \pmod p$, so $\ind_{ux+c = uy+c} = \ind_{x=y}$. Moreover $(ux + c) + (uy + c) \equiv u(x + y) + 2c \pmod p$ and $(b_1 \oplus d_1) \oplus (b_2 \oplus d_2) = (b_1 \oplus b_2) \oplus (d_1 \oplus d_2)$, proving $L_{2p}(\alpha_g(i), \beta_g(j)) = \gamma_g(L_{2p}(i, j))$. Since $\alpha_g, \beta_g, \gamma_g$ are bijections preserving $x = y$, $G_p$ acts transitively on $\mathcal{D}$ (choose $c = x' - x$, $u = 1$, and appropriate $d_1, d_2$) and transitively on $\mathcal{O}$ (given $x \ne y$ and $x' \ne y'$, solve $u = (x' - y')(x - y)^{-1} \in \Z_p^\times$, $c = x' - ux$, and appropriate $d_1, d_2$).
+
+\emph{(iii)} For $T_p$: $s_1^{(T_p)}$ is manifestly bijective, and $s_2^{(T_p)}(0, x) = (1, 2x \bmod p)$ (since $x = x$ contributes $\ind_{x=x} = 1$) while $s_2^{(T_p)}(1, x) = (0, 2x + 1 \bmod p)$ (since $x \ne x + 1 \bmod p$ contributes $0$ and $1 \oplus 1 = 0$). Because $p = 2k + 1$ is odd, multiplication by $2$ is bijective on $\Z_p$ with inverse $k + 1$, so $s_2^{(T_p)}$ is a bijection onto $\F_2 \times \Z_p$ hitting $\mathcal{D}$ at all $p$ cells $((0, x), (0, x))$ and $\mathcal{O}$ at all $p$ cells $((1, x), (1, x+1))$. An autotopism $g = (u, c, d_1, d_2)$ fixes $T_p$ if and only if $d_1 = d_2 = 0$ and $u = 1$ (since $T_p$ preserves the first bit $b = 0$ on $\mathcal{D}$ and shifts $x \mapsto x + 1$ on $b = 1$), giving stabilizer $\{(1, c, 0, 0) : c \in \Z_p\}$ of order $p$ and $|\Orb(T_p)| = 4(p - 1)$.
+
+For $T_1$: direct case verification on $\{0\}, \{1, \dots, k\}, \{k+1, \dots, 2k\}$ (and $\{0\}, \{1, \dots, k+1\}, \{k+2, \dots, 2k\}$ for $b = 1$) shows that $s_1^{(T_1)}$ is bijective and has a unique diagonal cell $((0, 0), (0, 0)) \in \mathcal{D}$ (because for $x \in [1, k]$, $x - 1 \ne x$; for $x \in [k+1, 2k]$, $x - k \ne x$; and on $b = 1$, $2k \ne 0$, $x + k - 1 \ne x$ since $k \ge 2$, and $x - 1 \ne x$). Evaluating $s_2^{(T_1)}(b, x) = L_{2p}((b, x), s_1^{(T_1)}(b, x))$ yields
+\begin{align*}
+  s_2^{(T_1)}(0, x) &\;=\;
+  \begin{cases}
+    (1, 0), & x = 0,\\
+    (1, 2x - 1), & 1 \le x \le k,\\
+    (0, 2x - k \bmod p), & k + 1 \le x \le 2k,
+  \end{cases} \\
+  s_2^{(T_1)}(1, x) &\;=\;
+  \begin{cases}
+    (1, 2k), & x = 0,\\
+    (0, 2x + k - 1 \bmod p), & 1 \le x \le k + 1,\\
+    (1, 2x - 1 \bmod p), & k + 2 \le x \le 2k,
+  \end{cases}
+\end{align*}
+which bijects onto $\{1\} \times \Z_p$ (via $0$, odd values $1, 3, \dots, 2k-1$, $2k$, and even values $2, 4, \dots, 2k-2$) and $\{0\} \times \Z_p$ (via $k+2, k+4, \dots, 3k \bmod p$ and $k+1, k+3, \dots, 3k+1 \bmod p$), confirming $T_1$ is a transversal of $L_{2p}$. Its explicit inverse is verified in Lean (\code{twT1\_t1\_left}, \code{twT1\_t2\_left}). Since $T_1$ has a unique diagonal cell $((0,0),(0,0))$ while $T_p$ has $p \ge 5$ diagonal cells, $\Orb(T_1) \cap \Orb(T_p) = \emptyset$; any $g \in G_p$ fixing $T_1$ must fix $((0,0),(0,0))$, forcing $c = 0$ and $d_1 = d_2 = 0$, and then fixing the unique image $s_1^{(T_1)}(1, 0) = (0, 2k)$ forces $u \cdot (-1) \equiv -1 \pmod p$, i.e., $u = 1$, so $|\Orb(T_1)| = 4p(p-1)$.
+
+\emph{(iv)} By transitivity of $G_p$ on $\mathcal{D}$ ($|\mathcal{D}| = 4p$) and $\mathcal{O}$ ($|\mathcal{O}| = 4p(p-1)$), any transversal $T$ hitting $\mathcal{D}$ in $h$ cells and $\mathcal{O}$ in $2p - h$ cells covers every cell of $\mathcal{D}$ exactly $\frac{|G_p|\, h}{4p} = (p - 1) h$ times and every cell of $\mathcal{O}$ exactly $\frac{|G_p|\,(2p - h)}{4p(p - 1)} = 2p - h$ times across the full list $G_p \cdot T$ of length $4p(p-1)$. Taking $(p - 2)$ copies of $G_p \cdot T_1$ ($h = 1$) plus $1$ copy of $G_p \cdot T_p$ ($h = p$) yields:
+\begin{align*}
+  \text{every cell in } \mathcal{D}: &\quad (p - 2)(p - 1)\cdot 1 + 1 \cdot (p - 1)\cdot p \;=\; (p - 1)(2p - 2) \;=\; 2(p - 1)^2,\\
+  \text{every cell in } \mathcal{O}: &\quad (p - 2)(2p - 1) + 1 \cdot p \;=\; 2p^2 - 4p + 2 \;=\; 2(p - 1)^2.
+\end{align*}
+Thus every cell of $L_{2p}$ is covered identically $c = 2(p - 1)^2$ times across $|\mathcal{T}_p| = 2p \cdot 2(p - 1)^2 = 4p(p - 1)^2$ transversals. Theorem~\ref{thm:cell_balanced_mean} gives exact mean forbidden edges $3(2p) - 2 = 6p - 2$, and summing squared weights over the $4p(p-1) + 4(p-1)$ distinct transversals yields~\eqref{eq:tw_repeat}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:universal_all_m} (All \texorpdfstring{$m \ge 3$}{m >= 3})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal_all_m}]
+We prove the existence of a cell-balanced family $(L, \mathcal{T}, c)$ of order $m$ by strong induction on $m \ge 3$, branching by congruence class modulo~$4$ (summarized in Figure~\ref{fig:coverage_tree}):
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Odd $m \ge 3$:} Proposition~\ref{prop:four_bases}(1) supplies \code{oddCellBalanced} ($c = 1$).
+  \item \textbf{$m \equiv 0 \pmod 4$ ($m = 4q$):} If $q = 1$ ($m = 4$), use \code{f4CellBalanced}; if $q = 2$ ($m = 8$), use \code{f8CellBalanced}; if $q \ge 3$, apply Lemma~\ref{lem:kronecker} to \code{f4CellBalanced} and the inductive family of order $q < m$.
+  \item \textbf{$m \equiv 2 \pmod 4$ ($m = 2h$ with $h \ge 3$ odd):} Let $p$ be the smallest odd prime dividing $h$, and write $h = p q$ with $q \ge 1$ odd.
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item If $p = 3$, then $m = 6q$: use \code{mc6\_05\_CellBalanced} when $q = 1$, or apply Lemma~\ref{lem:kronecker} to \code{mc6\_05\_CellBalanced} and \code{oddCellBalanced} of odd order $q \ge 3$.
+    \item If $p \ge 5$, then $m = (2p) q$: use Theorem~\ref{thm:twisted_2p} ($L_{2p}$) when $q = 1$, or apply Lemma~\ref{lem:kronecker} to $L_{2p}$ and \code{oddCellBalanced} of odd order $q \ge 3$.
+  \end{itemize}
+\end{itemize}
+In every case, Theorem~\ref{thm:three_way_collapse}, Corollary~\ref{cor:forb_edges}, and Theorem~\ref{thm:cell_balanced_mean} establish properties~(i)--(iii) of Theorem~\ref{thm:universal_all_m}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.96\textwidth}{%
+\footnotesize
+\centering
+\textbf{Constructive Coverage of All Orders $m \ge 3$ (Every Complete Graph $K_{m+1}$, $n \ge 4$)}\\[5pt]
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{0.95\textwidth}{@{}l l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{Congruence Class} & \textbf{Decomposition} & \textbf{Construction / Base Family} & \textbf{Mult.\ $c$} \\
+\midrule
+$m \equiv 1, 3 \pmod 4$ & $m = 2r + 1 \ge 3$ & Cyclic addition square (\code{oddCellBalanced}) & $1$ \\
+$m = 4$ & Base case & $\F_4$ affine orthomorphism (\code{f4CellBalanced}) & $1$ \\
+$m = 8$ & Base case & $\AGL(1, \F_8)$ $48$-transversal (\code{f8CellBalanced}) & $6$ \\
+$m \equiv 0 \pmod 4$, $m \ge 12$ & $m = 4q$ ($q \ge 3$) & Kronecker: $\F_4 \otimes \mathcal{F}_q$ (induction on $q < m$) & $c_q$ \\
+$m \equiv 6 \pmod{12}$ & $m = 6q$ ($q \ge 1$ odd) & Euler non-MOLS \code{MC6\_05} ($\otimes$ odd $q$ if $q \ge 3$) & $4$ \\
+$m \equiv 2 \pmod 4$, $3 \nmid m$ & $m = 2pq$ ($p \ge 5$ prime) & Twisted $L_{2p}$ $2$-orbit ($\otimes$ odd $q$ if $q \ge 3$) & $2(p - 1)^2$ \\
+\bottomrule
+\end{tabularx}
+}}
+\caption{Complete congruence-class and Kronecker-induction decomposition proving Theorem~\ref{thm:universal_all_m} (\code{universal\_all\_m\_ge\_3\_latin\_collapse}) for every integer $m \ge 3$.}
+\label{fig:coverage_tree}
+\end{figure}
+
+% =============================================================================
+\section{From Mean \texorpdfstring{$3m - 2$}{3m - 2} to Strict Survival Gain: The Repeat-Atom Threshold}
+\label{sec:threshold}
+% =============================================================================
+
+A critical mathematical subtlety separates the combinatorial mean identity $\E[|E(H_{a,b})|] = 3m - 2$ from beating Anderson--Weber ($S_3 < S_1^3$). We analyze this gap rigorously and prove Theorem~\ref{thm:threshold}.
+
+\subsection{Asymptotic Survival Expansion for Sparse Forbidden Graphs}
+
+Recall from~\eqref{eq:deleted_board}--\eqref{eq:rook_formula} that conditional on $(a, b) \in \mathcal{T}^2$, the $k$-phase survival probability $S_k(a, b) := \Prob[\mathcal{E}_k \mid a, b]$ is the average over $(x_1^*, x_2^*) \in [m]^2$ of the permanent-to-factorial ratio
+\[
+  \frac{1}{(m-1)!}\sum_{d=0}^{m-1} (-1)^d\, r_d\bigl(H_{a,b}^-(x_1^*, x_2^*)\bigr)\,(m - 1 - d)!.
+\]
+For any bipartite graph $B \subseteq [N] \times [N]$ of maximum degree $\Delta = O(1)$ and edge count $|E(B)| = kN + O(1)$, standard inclusion-exclusion / rook-polynomial asymptotics (Riordan~\cite{riordan1958introduction}) expand $r_d(B)$ via
+\[
+  r_d(B) \;=\; \binom{|E(B)|}{d} - \binom{|E(B)| - 2}{d - 2} P_2(B) + O\bigl(N^{d-2}\bigr),
+\]
+where $P_2(B) = \sum_{u} \binom{\deg_L(u)}{2} + \sum_{v} \binom{\deg_R(v)}{2}$ counts length-$2$ paths (attacking pairs of rooks). Computing the $d = 0, 1, 2$ cumulants explicitly for any $B \subseteq [N] \times [N]$ with max degree $\Delta = O(1)$ and $|E(B)| = \lambda N$ ($\lambda = O(1)$):
+\begin{align*}
+  \frac{r_1(B)}{N} &= \lambda, \\
+  \frac{r_2(B)}{N(N-1)} &= \frac{\binom{|E|}{2} - P_2(B)}{N(N-1)}
+    = \frac{\lambda^2}{2} + \frac{\lambda^2 - \lambda - 2 P_2(B)/N}{2 N} + O(N^{-2}),
+\end{align*}
+and in general each $d$-term contributes $\frac{(-\lambda)^d}{d!}\bigl(1 + \frac{\binom{d}{2}}{N}\bigl(1 - \frac{1}{\lambda} - \frac{2 P_2(B)}{\lambda^2 N}\bigr) + O(N^{-2})\bigr)$. Summing $\sum_{d \ge 0} \frac{(-\lambda)^d}{d!} \binom{d}{2} = \frac{\lambda^2}{2} e^{-\lambda}$ gives the exact $O(N^{-1})$ expansion
+\begin{equation}
+\label{eq:rook_exact_asymp}
+  \frac{1}{N!}\sum_{d=0}^N (-1)^d r_d(B)(N-d)!
+  \;=\; e^{-\lambda} \left(1 + \frac{\lambda^2 - \lambda - 2 P_2(B)/N}{2 N} + O(N^{-2})\right).
+\end{equation}
+For a $k$-regular graph $B$ ($\lambda = k$, $P_2(B) = 2 N \binom{k}{2} = N k(k-1)$), the $O(N^{-1})$ numerator simplifies to $k^2 - k - 2k(k-1) = -k(k-1)$, yielding $e^{-k}\bigl(1 - \frac{\binom{k}{2}}{N} + O(N^{-2})\bigr)$.
+Now apply~\eqref{eq:rook_exact_asymp} to $B = H_{a,b}^-(x_1^*, x_2^*)$ with $N = m - 1$ for a $k$-phase forbidden graph $H_{a,b}$ having $|E(H_{a,b})| = km - \delta$ and all but $O(\delta)$ vertices of degree $k$. Averaging over uniform $(x_1^*, x_2^*) \in [m]^2$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item Every edge of $H_{a,b}$ survives deletion of $(x_1^*, x_2^*)$ with probability $\frac{(m-1)^2}{m^2}$, so
+  \[
+    \E[\lambda] \;=\; \frac{\E[|E(H_{a,b}^-)|]}{m - 1} \;=\; \frac{m - 1}{m^2}(km - \delta) \;=\; k - \frac{k + \delta}{m} + O(m^{-2}).
+  \]
+  \item Fluctuations of $\lambda$ over $(x_1^*, x_2^*)$ are $O(m^{-1})$ (since $\deg \le k$), contributing $O(m^{-2})$ after squaring, while $P_2(H_{a,b}^-)/N = k(k-1) + O(\delta / m)$.
+\end{itemize}
+Substituting into~\eqref{eq:rook_exact_asymp} yields, uniformly for all pairs $(a, b)$ with $\delta = km - |E(H_{a,b})| = o(\sqrt{m})$,
+\begin{align}
+  S_k(a, b)
+  &\;=\; e^{-k + (k + \delta)/m}\left(1 - \frac{\binom{k}{2}}{m} + O\!\left(\frac{1 + \delta^2}{m^2}\right)\right) \nonumber\\
+  &\;=\; e^{-k}\left(1 + \frac{k + \delta - \binom{k}{2}}{m} + O\!\left(\frac{1 + \delta^2}{m^2}\right)\right). \label{eq:sk_pair_asymp}
+\end{align}
+Setting $k = 1$ ($\delta = 0$) recovers $S_1 = S_1^{\AW}(K_{m+1}) = e^{-1}\bigl(1 + \frac{1}{m} + O(m^{-2})\bigr)$ and hence
+\begin{equation}
+\label{eq:s1_power_k}
+  S_1^k \;=\; e^{-k}\left(1 + \frac{k}{m} + O(m^{-2})\right).
+\end{equation}
+Comparing~\eqref{eq:sk_pair_asymp} with~\eqref{eq:s1_power_k} exposes the exact mechanism of multi-phase survival reduction:
+\begin{equation}
+\label{eq:sk_ratio_pair}
+  \frac{S_k(a, b)}{S_1^k} \;=\; 1 - \frac{\binom{k}{2} - \delta}{m} + O\!\left(\frac{1 + \delta^2}{m^2}\right).
+\end{equation}
+When $\delta = \binom{k}{2}$ (independent tours), the $O(m^{-1})$ term vanishes identically. For $k = 3$ Latin-transversal collapse, Corollary~\ref{cor:forb_edges} gives $\delta = 2\,\eqc(a, b)$, so $\binom{3}{2} - \delta = 3 - 2\,\eqc(a, b)$.
+
+\subsection{Proof of Theorem~\ref{thm:threshold} and Verification on \texorpdfstring{$L_{10}$}{L10} (\texorpdfstring{$K_{11}$}{K11})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}]
+\emph{(i) Failure of $c = 1$ cyclic shift witnesses.} In \code{oddCellBalanced} ($|\mathcal{T}| = m$, $s_1^{(d)}(y) = y + d \bmod m$), any two distinct shifts $d_1 \ne d_2$ are disjoint ($\eqc(d_1, d_2) = 0$, $\delta = 0$), while identical shifts $d_1 = d_2$ occur with probability $1/m$ and give $t_1 = t_2$ relative identity $\tau_1 = \tau_2 = \id$, so all three phases repeat the same forbidden matching and $S_3(d, d) = S_1$. By~\eqref{eq:sk_pair_asymp} with $k = 3$ and $\delta = 0$, every pair $d_1 \ne d_2$ has $S_3(d_1, d_2) = e^{-3}(1 + O(m^{-2}))$. Averaging over $(d_1, d_2) \in [m]^2$ gives
+\[
+  S_3 \;=\; \frac{1}{m} S_1 + \left(1 - \frac{1}{m}\right) e^{-3}\bigl(1 + O(m^{-2})\bigr)
+  \;=\; e^{-3} + \frac{e^{-1} - e^{-3}}{m} + O(m^{-2}).
+\]
+Subtracting $S_1^3 = e^{-3} + \frac{3 e^{-3}}{m} + O(m^{-2})$ yields
+\[
+  S_3 - S_1^3 \;=\; \frac{e^{-1} - 4 e^{-3}}{m} + O(m^{-2}) \;\approx\; \frac{0.168731}{m} + O(m^{-2}) \;>\; 0.
+\]
+Because $S_2$ similarly incurs a positive $+(e^{-1} - 2e^{-2})/m \approx +0.09721/m$ self-repeat penalty and $S_3 > S_1^3$, the $c = 1$ cyclic family strictly loses to $\AW(K_{m+1})$ as $m \to \infty$ despite achieving $\E[|E(H)|] = 3m - 2$.
+
+\emph{(ii) Sufficient vanishing-repeat-atom / second-moment criterion.} Suppose $(L_m, \mu_m)$ is cell-balanced (so $\E[\eqc(a, b)] = 1$ and $\E[\delta] = 2$), $\Prob[\mathcal{G}_m^c] = o(1/m)$, and $\eqc(a, b) = o(\sqrt{m})$ on $\mathcal{G}_m$ with $\E[\eqc(a, b)^2 \ind_{\mathcal{G}_m}] = O(1)$ (which holds whenever $\eqc$ is bounded on $\mathcal{G}_m$, or more generally when $\E[\eqc^2] = o(m)$). On $\mathcal{G}_m^c$, the trivial bound $0 \le S_3(a, b) \le S_1 \le 1$ contributes at most $O(\Prob[\mathcal{G}_m^c]) = o(1/m)$. On $\mathcal{G}_m$, integrating~\eqref{eq:sk_ratio_pair} with $k = 3$ and $\delta = 2\,\eqc(a, b)$ yields
+\begin{align*}
+  S_3
+  &\;=\; \E\bigl[S_3(a, b)\,\ind_{\mathcal{G}_m}\bigr] + o(m^{-1}) \\
+  &\;=\; S_1^3 \left(\Prob[\mathcal{G}_m] - \frac{\E[(3 - 2\,\eqc(a, b))\,\ind_{\mathcal{G}_m}]}{m} + O\!\left(\frac{1 + \E[\eqc^2 \ind_{\mathcal{G}_m}]}{m^2}\right)\right) + o(m^{-1}).
+\end{align*}
+Since $\E[\eqc(a, b)\,\ind_{\mathcal{G}_m^c}] \le m\,\Prob[\mathcal{G}_m^c] = o(1)$ (or by Cauchy--Schwarz when $\E[\eqc^2] = o(m)$ and $\Prob[a=b] = o(1/m)$), we have $\E[\eqc(a, b)\,\ind_{\mathcal{G}_m}] = 1 - o(1)$, whence $\E[(3 - 2\,\eqc)\,\ind_{\mathcal{G}_m}] = 1 + o(1)$. Therefore
+\[
+  S_3 \;=\; S_1^3 \left(1 - \frac{1}{m} + o\!\left(\frac{1}{m}\right)\right) \;<\; S_1^3.
+\]
+Finally, substituting $S_3 = S_1^3(1 - 1/m + o(1/m))$ (with $S_2 = S_1^2(1 + o(1/m))$ by~\eqref{eq:sk_ratio_pair} at $k = 2$, since $\E[1 - \eqc(a, b)] = 0$) into the $3$-phase Bellman renewal equation~\eqref{eq:bellman_linear} at $p = p^*_{\AW}(\infty)$ scales the $O(m^{-1})$ survival reduction by the cycle length $O(m)$, producing an $\Omega(1)$ strict additive reduction in $\Rdist(K_{m+1})$ (explicitly computed in Section~\ref{sec:agl}).
+\end{proof}
+
+\paragraph{Empirical verification on twisted $L_{10}$ ($p = 5$, $K_{11}$).}
+Unlike \code{oddCellBalanced}, the twisted $2$-orbit family $\mu_p$ of Theorem~\ref{thm:twisted_2p} has $\Prob[a = b] = \frac{(p-2)^2 + p}{4p(p-1)^3} = O(p^{-2}) = o(1/m)$. For $p = 5$ ($m = 10$, $K_{11}$), $\mu_5$ is supported on $96$ distinct transversals ($80$ in $\Orb(T_1)$ of weight $3/320$ each; $16$ in $\Orb(T_p)$ of weight $5/320$ each), with exact statistics
+\begin{align*}
+  \Prob[a = b] &\;=\; \frac{7}{640} \;\approx\; 0.010938, &
+  \E[\eqc(a, b)] &\;=\; 1, \\
+  \E[|E(H)|] &\;=\; 28 \;=\; 3m - 2, &
+  \Var(|E(H)|) &\;=\; \frac{777}{80} \;=\; 9.7125.
+\end{align*}
+Evaluating~\eqref{eq:rook_formula} via exact orbit-invariant rook-polynomial dynamic programming confirms a strict $3$-phase survival drop on $K_{11}$:
+\[
+  S_3^{\mathrm{tw}}(K_{11}) \;\approx\; 0.0625326615 \;<\; \bigl(S_1^{\AW}(K_{11})\bigr)^3 \;=\; \left(\frac{1{,}468{,}457}{3{,}628{,}800}\right)^{\!3} \;\approx\; 0.0662665870,
+\]
+with scaled relative drop $m(S_1^3 - S_3^{\mathrm{tw}})/S_1^3 \approx +0.563470 > 0$ (and $S_2^{\mathrm{tw}} \approx 0.1653826$ vs.\ $(S_1^{\AW})^2 \approx 0.1637557$). For $p = 7$ ($m = 14$, $K_{15}$), $\mu_7$ is supported on $192$ distinct transversals with $\Prob[a = b] = 1/189 \approx 0.005291$ and exact mean $40 = 3m - 2$.
+
+% =============================================================================
+\section{Universal \texorpdfstring{$k$}{k}-Phase Affine Pencils and \texorpdfstring{$\Omega(1)$}{Omega(1)} Constant Gain}
+\label{sec:agl}
+% =============================================================================
+
+Over finite fields $\F_q$ ($q \ge 4$), the three-way collapse of Section~\ref{sec:collapse} generalizes cleanly to \emph{arbitrary} phase counts $k \in \{3, \dots, q\}$ with $\Prob[a = b] = O(q^{-2})$ and exact pairwise overlap $\eqc \in \{0, 1, q\}$, automatically satisfying the sharp criterion of Theorem~\ref{thm:threshold}(ii) and yielding an $\Omega(1)$ constant asymptotic gain over Anderson--Weber.
+
+\subsection{Proof of Theorem~\ref{thm:agl_pencil}(i)--(iii)}
+
+Fix a finite field $\F_q$ ($q \ge 4$), an integer $k \in \{3, \dots, q\}$ (writing $r := k - 1 \in \{2, \dots, q-1\}$), and pairwise distinct shifts $\mu_0, \dots, \mu_{r-1} \in \F_q$. Set $U = \{u \in \F_q : u + \mu_j \ne 0 \text{ for all } 0 \le j \le r-1\}$, so $|U| = q - r = q - k + 1 \ge 1$, and $M := |U \times \F_q| = q(q - k + 1)$. Recall the $k$-phase tour schedule~\eqref{eq:pencil_def}:
+\[
+  t_0^{(u,v)}(x) = x, \qquad t_{j+1}^{(u,v)}(x) = (x - v)(u + \mu_j)^{-1} \qquad (0 \le j \le k - 2),
+\]
+whose inverse is $s_0^{(u,v)}(y) = y$, $s_{j+1}^{(u,v)}(y) = (u + \mu_j) y + v$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:agl_pencil}(i)--(iii)]
+\emph{(i) Bijectivity (\code{pencilTour\_bijective}):} Because $u \in U$ implies $u + \mu_j \ne 0$ in $\F_q$, each $t_{j+1}^{(u,v)}$ is an invertible affine map with explicit two-sided inverse $s_{j+1}^{(u,v)}$.
+
+\emph{(ii) Exact three-regime edge count:} For any pair $((u_1, v_1), (u_2, v_2)) \in (U \times \F_q)^2$, the relative transition in phase $0$ is $\tau_0(y) = y$, and in phase $j + 1$ ($0 \le j \le k - 2$) is
+\begin{equation}
+\label{eq:pencil_tau}
+  \tau_{j+1}(y) \;=\; t_{j+1}^{(u_2, v_2)}\bigl(s_{j+1}^{(u_1, v_1)}(y)\bigr)
+  \;=\; \frac{(u_1 + \mu_j) y + (v_1 - v_2)}{u_2 + \mu_j}.
+\end{equation}
+Rewrite the fixed-point condition $\tau_{j+1}(y) = y$ by clearing the nonzero denominator $u_2 + \mu_j$:
+\begin{equation}
+\label{eq:pencil_fp}
+  (u_1 + \mu_j) y + (v_1 - v_2) \;=\; (u_2 + \mu_j) y
+  \;\Longleftrightarrow\; (u_1 - u_2) y \;=\; v_2 - v_1.
+\end{equation}
+Crucially, the shift $\mu_j$ cancels identically from~\eqref{eq:pencil_fp}. Similarly, for any $0 \le j_1 \ne j_2 \le k - 2$, clearing denominators in $\tau_{j_1 + 1}(y) = \tau_{j_2 + 1}(y)$ yields
+\begin{align}
+  \bigl((u_1 + \mu_{j_1})y + v_1 - v_2\bigr)(u_2 + \mu_{j_2})
+  &\;=\; \bigl((u_1 + \mu_{j_2})y + v_1 - v_2\bigr)(u_2 + \mu_{j_1}) \nonumber\\
+  \Longleftrightarrow\; (\mu_{j_1} - \mu_{j_2})\bigl((u_2 - u_1) y + (v_2 - v_1)\bigr) &\;=\; 0. \label{eq:pencil_coll}
+\end{align}
+Since $\mu_{j_1} \ne \mu_{j_2}$ in the field $\F_q$, \eqref{eq:pencil_coll} is equivalent to $(u_1 - u_2) y = v_2 - v_1$, which is the exact same linear equation as~\eqref{eq:pencil_fp}. Three mutually exclusive cases now partition $(U \times \F_q)^2$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Case 1 ($u_1 \ne u_2$; $M(M - q)$ pairs):} Equation~\eqref{eq:pencil_fp} has the unique solution $y^* = (v_2 - v_1)(u_1 - u_2)^{-1} \in \F_q$. At $y = y^*$, all $k$ transitions satisfy $\tau_0(y^*) = \tau_1(y^*) = \dots = \tau_{k-1}(y^*) = y^*$, giving $\deg_H(y^*) = 1$ (\code{pencil\_common\_fixed\_point}). At every $y \ne y^*$, neither~\eqref{eq:pencil_fp} nor~\eqref{eq:pencil_coll} holds, so $\tau_0(y), \dots, \tau_{k-1}(y)$ are pairwise distinct and $\deg_H(y) = k$ (\code{pencil\_pairwise\_disjoint\_off\_center}). Hence $|E(H)| = 1 + k(q - 1) = kq - (k - 1)$.
+  \item \textbf{Case 2 ($u_1 = u_2$ and $v_1 \ne v_2$; $M(q - 1)$ pairs):} Neither~\eqref{eq:pencil_fp} nor~\eqref{eq:pencil_coll} has any solution in $\F_q$, so $\deg_H(y) = k$ for every $y \in \F_q$ (\code{pencil\_derangement\_disjoint\_same\_u}), giving $|E(H)| = kq$.
+  \item \textbf{Case 3 ($(u_1, v_1) = (u_2, v_2)$; $M$ pairs):} Every $\tau_j = \id$, so $\deg_H(y) = 1$ for all $y \in \F_q$ and $|E(H)| = q$.
+\end{itemize}
+
+\emph{(iii) Exact cancellation and mean identity (\code{pencil\_exact\_mean\_edges}):} Summing $|E(H)|$ across the three regimes gives
+\begin{align*}
+  \sum_{(u_1,v_1),(u_2,v_2)} |E(H)|
+  &\;=\; M(M - q)\bigl(kq - (k-1)\bigr) + M(q - 1)(kq) + M q \\
+  &\;=\; M^2\bigl(kq - (k-1)\bigr) + M\Bigl[-q\bigl(kq - (k-1)\bigr) + (q - 1)kq + q\Bigr] \\
+  &\;=\; M^2\bigl(kq - (k-1)\bigr) + M\bigl[q(k-1) - kq + q\bigr]
+  \;=\; M^2\bigl(kq - (k-1)\bigr),
+\end{align*}
+since the Case~2 derangement bonus $+M(q - 1)(k - 1)$ cancels the Case~3 repeat penalty $-M(k - 1)(q - 1)$ identically. For every $k \ge 3$, the mean $kq - (k - 1)$ exceeds the generic uncollapsed baseline $kq - \binom{k}{2}$ by $\binom{k}{2} - (k - 1) = \binom{k - 1}{2} \ge 1$ (\code{pencil\_edge\_surplus}).
+\end{proof}
+
+In Lean~4.36.0 (\code{SymmetricRendezvousAglFamily.lean}), we prove Theorem~\ref{thm:agl_pencil}(i)--(iii) over an abstract finite field typeclass \code{FinField F}, and constructively build \code{primeFinField} on \code{Fin p} for \emph{every prime} $p$ via pure-\code{Nat} strong induction (\code{universal\_affine\_pencil\_all\_primes}), plus concrete non-prime fields $\F_4$ and $\F_8$.
+
+\subsection{Asymptotic \texorpdfstring{$\Omega(1)$}{Omega(1)} Constant Improvement Over Anderson--Weber}
+
+We now prove Theorem~\ref{thm:agl_pencil}(iv). Fix $k \ge 3$ and let $q \to \infty$ along prime powers. For the $k$-phase affine pencil on $K_{q+1}$, the fraction of pairs in Case~1 is $1 - \frac{1}{q - k + 1}$, Case~2 has probability $\frac{q - 1}{q(q - k + 1)} = \frac{1}{q} + O(q^{-2})$, and Case~3 (self-repeat) has probability $M^{-1} = \frac{1}{q(q - k + 1)} = O(q^{-2}) = o(q^{-1})$.
+
+Applying~\eqref{eq:sk_ratio_pair} to the prefix of the first $j$ phases ($0 \le j \le k$) on Case~1 ($\delta = j - 1$, weight $1 - q^{-1} + O(q^{-2})$), Case~2 ($\delta = 0$, weight $q^{-1} + O(q^{-2})$), and Case~3 (weight $O(q^{-2})$), we obtain the exact $O(q^{-1})$ survival probabilities:
+\begin{equation}
+\label{eq:pencil_sj_asymp}
+  S_j^{\mathrm{pencil}} \;=\; S_1^j \left(1 - \frac{\binom{j-1}{2}}{q} + O(q^{-2})\right)
+  \;=\; e^{-j} \left(1 + \frac{j - \binom{j-1}{2}}{q} + O(q^{-2})\right) \qquad (0 \le j \le k),
+\end{equation}
+where we take $\binom{-1}{2} = \binom{0}{2} = 0$. (Notice that at $j = 0, 1, 2$, $\binom{j-1}{2} = 0$, so phases~$0$ and~$1$ match Anderson--Weber through $O(q^{-1})$, and the strict survival drop activates at phase $j = 2 \to 3$ and accelerates quadratically in $j$.) Similarly, during phase $j \in \{0, \dots, k-1\}$, at continuous fraction $t \in [0, 1]$ of the $q$-step block, the prefix of $t q$ edges collides with the $j$ earlier phases at the single collapsed fixed point $y^*$ rather than $j$ independent points (saving $(j - 1)t$ edges for $j \ge 1$), so integrating survival over $t \in [0, 1]$ by parts gives
+\[
+  \frac{W_j + q S_{j+1}}{q S_j^{\mathrm{pencil}}} \;=\; \frac{w_1(q) + q s_1(q)}{q} - \frac{\max(0, j - 1)}{q}\bigl(1 - 2e^{-1}\bigr) + O(q^{-2}),
+\]
+where the leading term $\frac{w_1(q) + q s_1(q)}{q} = (1 - e^{-1}) + O(q^{-1})$ matches $\AW(K_{q+1})$ and cancels identically in the difference. By Proposition~\ref{prop:uj_identity}, $U_j = (q + 1) S_j$ identically for every $j$. Evaluating the $k$-phase Bellman renewal equation~\eqref{eq:bellman_linear} at constant $p = p^*_{\AW}(\infty) \approx 0.2474894218$ (where $r := \frac{1 - p}{1 + p} e^{-1}$), the $O(q)$ leading terms $c_{\AW} q$ of $R_{\AW}(K_{q+1})$ and $R_{\mathrm{pencil}, k}(K_{q+1})$ cancel identically, leaving a strictly positive $\Omega(1)$ constant difference as $q \to \infty$:
+\begin{equation}
+\label{eq:pencil_const_gain}
+  \Delta_{\mathrm{pencil}, k}^{\infty}
+  \;:=\; \lim_{q \to \infty} \bigl(R_{\AW}(K_{q+1}) - R_{\mathrm{pencil}, k}(K_{q+1})\bigr) \;>\; 0.
+\end{equation}
+Table~\ref{tab:asymptotic} records the exact numerical values of $\Delta_{\mathrm{pencil}, k}^{\infty}$ verified in \code{verify.py} and \code{exact\_k8\_and\_limit.c}. Because the CFK Theorem~2 lower bound~\eqref{eq:cfk_thm2} decays as $\Theta(q^{-8})$, the affine pencil family improves on~\eqref{eq:cfk_thm2} by a factor of $\Theta(n^8)$ as $n = q + 1 \to \infty$.
+
+\begin{table}[t]
+\centering
+\caption{Limiting constant additive gains $\Delta_{\mathrm{pencil}, k}^{\infty} = \lim_{q \to \infty} (R_{\AW}(K_{q+1}) - R_{\mathrm{pencil}, k}(K_{q+1}))$ of the $k$-phase affine pencil over Anderson--Weber (evaluated at $p^*_{\AW}(\infty) \approx 0.2474894218$, $c_{\AW} \approx 0.8288849738$), together with the forbidden-edge surplus $+\binom{k-1}{2}$.}
+\label{tab:asymptotic}
+\small
+\begin{tabular}{@{}r r r l@{}}
+\toprule
+Phases $k$ & Edge Surplus $\binom{k-1}{2}$ & Const.\ Gain $\Delta_{\mathrm{pencil}, k}^{\infty}$ & Ratio vs.\ CFK Thm~2 LB \\
+\midrule
+$3$  & $+1$  & $+0.0170944$ & $\Theta(n^8)$ \\
+$4$  & $+3$  & $+0.0244709$ & $\Theta(n^8)$ \\
+$5$  & $+6$  & $+0.0269239$ & $\Theta(n^8)$ \\
+$10$ & $+36$ & $+0.0279258$ & $\Theta(n^8)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Product Rings $\F_{q_1} \times \F_{q_2}$ on Composite Orders]
+\label{rem:product_rings}
+For composite orders $m = q_1 q_2$ with prime-power factors $q_1, q_2 \ge k$, defining affine pencils coordinatewise over the product ring $\F_{q_1} \times \F_{q_2}$ yields parameter space $U_1 \times U_2 \times \F_{q_1} \times \F_{q_2}$ of size $M = q_1 q_2 (q_1 - k + 1)(q_2 - k + 1)$. Whenever $u_1^{(1)} \ne u_2^{(1)}$ and $u_1^{(2)} \ne u_2^{(2)}$ (occurring with probability $\frac{q_1 - k}{q_1 - k + 1}\frac{q_2 - k}{q_2 - k + 1}$), $u_1 - u_2$ is a unit in $\F_{q_1} \times \F_{q_2}$ and exact single-point collapse holds; for example, on $\F_5 \times \F_7$ ($K_{36}$, $k = 3$, $M = 525$), exact collapse holds on a $8/15$ fraction of pairs while $\Prob[a = b] = 1/525$, inheriting a positive $\Omega(1)$ gain (verified in \code{probe\_rings\_pgl.c} and \code{verify.py}).
+\end{remark}
+
+% =============================================================================
+\section{Consolidated Exact-Rational World Records for \texorpdfstring{$K_4$}{K4} through \texorpdfstring{$K_9$}{K9}}
+\label{sec:records}
+% =============================================================================
+
+We now present our certified exact-rational upper bounds on $\Rdist(K_n)$ and $\Runcond(K_n) = \frac{n-1}{n}\Rdist(K_n)$ for every complete graph $K_4, K_5, K_6, K_7, K_8, K_9$. Table~\ref{tab:master_records} consolidates all dynamic-$p$ and constant-$p$ records against $R_{\AW}(n)$, Weber~\cite{weber2009anderson}, exact optimal $\FSD(n)$ (for $n \in \{4, 5, 6\}$), and the CFK Theorem~2 lower bound~\eqref{eq:cfk_thm2}; Table~\ref{tab:exact_moments} records the underlying exact integer cycle moments $(S_j, W_j, U_j)$ for all seven certified strategies.
+
+\begin{table}[t]
+\centering
+\caption{Consolidated exact-rational symmetric rendezvous records on $K_4$ through $K_9$ (distinct-start convention $\Rdist$; unconditioned $\Runcond = \frac{n-1}{n}\Rdist$). All rational values, Bellman fixed points, and strict inequalities are verified in Lean~4.36.0 and independent Python/C suites.}
+\label{tab:master_records}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}l c r r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Graph / Strategy} & \textbf{Exact Rational $\Rdist$} & \textbf{Decimal} & \textbf{$R_{\AW}(n)$} & \textbf{Gain $\Delta$} & \textbf{vs.\ Prior Literature} \\
+\midrule
+$K_4$: $28$-seq $4$-ph dyn & $\frac{312453938641307}{91303431424192}$ & $3.4221489134$ & $3.4246647251$ & $+0.00251581$ & \textbf{$2.015\times$ $\FSD(4)$ opt}; $17.15\times$ Weber~\cite{weber2009anderson} \\
+$K_4$: $28$-seq const $9/28$ & $\frac{707748591659}{206812825735}$ & $3.4221697283$ & $3.4246647251$ & $+0.00249500$ & $1.998\times$ $\FSD(4)$ opt ($2.003\times$ at $\theta_{\AW}$) \\
+\midrule
+$K_5$: $8$-seq $A_4$ $3$-ph dyn & $\frac{2979812177}{708631196}$ & $4.2050253980$ & $4.2241467547$ & $+0.01912136$ & \textbf{$5.23\times$ $\FSD(5)$ opt}; $22.28\times$ CFK LB \\
+$K_5$: $8$-seq const $5/17$ & $\frac{132797}{31566}$ & $4.2069631882$ & $4.2241467547$ & $+0.01718357$ & $4.70\times$ $\FSD(5)$ opt; $20.02\times$ CFK LB \\
+\midrule
+$K_6$: $\AGL(1,\F_5)$ dyn & $\frac{41333092222}{8192557945}$ & $5.0451998630$ & $5.0559803003$ & $+0.01078044$ & \textbf{$5.56\times$ $\FSD(6)$ opt}; $4.32\times$ adv; $68.86\times$ LB \\
+$K_6$: $\AGL(1,\F_5)$ const $2/7$ & $\frac{186671}{36995}$ & $5.0458440330$ & $5.0559803003$ & $+0.01013627$ & $5.22\times$ $\FSD(6)$ opt; $64.75\times$ CFK LB \\
+\midrule
+$K_7$: \code{MC6\_05} ($M\!=\!24$) dyn & $\frac{7208267}{1227465}$ & $5.8724827184$ & $5.8824685421$ & $+0.00998582$ & \textbf{$258.2\times$ CFK Thm~2 LB} ($> 257\times$ Lean) \\
+$K_7$: \code{MC6\_05} const $11/39$ & $\frac{6576083993}{1119747664}$ & $5.8728267130$ & $5.8824685421$ & $+0.00964183$ & $249.3\times$ CFK Thm~2 LB ($> 249\times$ Lean) \\
+\midrule
+$K_8$: $\AGL(1,\F_7)$ ($M\!=\!35$) dyn & $\frac{5490134642504829}{819937972882756}$ & $6.6957926381$ & $6.7103635668$ & $+0.01457093$ & $1{,}239.2\times$ CFK Thm~2 LB ($> 1{,}238\times$ Lean) \\
+$K_8$: $\AGL(1,\F_7)$ const $8/29$ & $\frac{42213846979}{6304129713}$ & $6.6962211916$ & $6.7103635668$ & $+0.01414238$ & $1{,}202.8\times$ CFK Thm~2 LB ($> 1{,}201\times$ Lean) \\
+$K_8$: $\Z_7$ $133$-orth dyn & $\frac{19716330334455}{2947990619392}$ & $6.6880573516$ & $6.7103635668$ & $+0.02230622$ & \textbf{$1{,}897.1\times$ CFK Thm~2 LB} ($> 1{,}896\times$ Lean) \\
+$K_8$: $\Z_7$ $133$-orth const $11/40$ & $\frac{2267293440579847}{338968933467227}$ & $6.6887942131$ & $6.7103635668$ & $+0.02156935$ & $1{,}834.4\times$ CFK Thm~2 LB ($> 1{,}833\times$ Lean) \\
+\midrule
+$K_9$: $\AGL(1,\F_8)$ ($M\!=\!48$) dyn & $\frac{6918440021831}{919645000704}$ & $7.5229463723$ & $7.5383856251$ & $+0.01543925$ & \textbf{$3{,}700.77\times$ CFK Thm~2 LB} ($> 3{,}700\times$ Lean) \\
+$K_9$: $\AGL(1,\F_8)$ const $3/11$ & $\frac{616785437}{81983232}$ & $7.5233120475$ & $7.5383856251$ & $+0.01507358$ & $3{,}613.12\times$ CFK Thm~2 LB ($> 3{,}612\times$ Lean) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Exact integer cycle moments $(S_0, \dots, S_k)$, $(W_0, \dots, W_{k-1})$, and $(U_0, \dots, U_{k-1})$ for the seven certified strategies across $K_4$--$K_9$, together with the dynamic stay probability vectors $p$ and final-phase survival ratios $S_k / S_0$ versus $(S_1 / S_0)^k$. Note the non-group deviation $U_2 = 7S_2 - 1{,}200$ on $K_7$ (\code{MC6\_05}).}
+\label{tab:exact_moments}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Graph / Family} & \textbf{Dynamic $p$} & \textbf{Exact Integer Moments $(S;\; W;\; U)$} & \textbf{$S_k / S_0$ vs.\ $S_1^k$} \\
+\midrule
+$K_4$ ($28$-seq, $k=4$) & $(9/28, 8/25, 6/19, 11/35)$ & $S = (46656,\allowbreak 23328,\allowbreak 11664,\allowbreak 5832,\allowbreak 2776)$; $W = (41472,\allowbreak 20736,\allowbreak 9792,\allowbreak 5536)$; $U = 4 S_{0..3}$ & $\frac{347}{5832} \approx 0.05950$ vs.\ $\frac{1}{16} = 0.06250$ \\[3pt]
+$K_5$ ($A_4$, $k=3$) & $(3/10, 7/24, 4/17)$ & $S = (36864,\allowbreak 16896,\allowbreak 8064,\allowbreak 2688)$; $W = (44160,\allowbreak 19200,\allowbreak 11040)$; $U = 5 S_{0..2}$ & $\frac{7}{96} \approx 0.07292$ vs.\ $(\frac{11}{24})^3 \approx 0.09628$ \\[3pt]
+$K_6$ ($\AGL(1,\F_5)$) & $(9/31, 2/7, 13/50)$ & $S = (3240000,\allowbreak 1431000,\allowbreak 645000,\allowbreak 250200)$; $W = (4730400,\allowbreak 2037360,\allowbreak 951360)$; $U = 6 S_{0..2}$ & $\frac{139}{1800} \approx 0.07722$ vs.\ $(\frac{53}{120})^3 \approx 0.08616$ \\[3pt]
+$K_7$ (\code{MC6\_05}) & $(2/7, 7/25, 1/4)$ & $S = (2488320,\allowbreak 1067904,\allowbreak 466512,\allowbreak 178080)$; $W = (4302144,\allowbreak 1810032,\allowbreak 824784)$; $U = (17418240,\allowbreak 7475328,\allowbreak \mathbf{3264384})$ & $\frac{371}{5184} \approx 0.07157$ vs.\ $(\frac{103}{240})^3 \approx 0.07905$ \\[3pt]
+$K_8$ ($\AGL(1,\F_7)$) & $(5/18, 14/51, 13/51)$ & $S = (43218000,\allowbreak 18170425,\allowbreak 7696381,\allowbreak 2894381)$; $W = (86240000,\allowbreak 35953904,\allowbreak 15852676)$; $U = 8 S_{0..2}$ & $\frac{59069}{882000} \approx 0.06697$ vs.\ $(\frac{2119}{5040})^3 \approx 0.07432$ \\[3pt]
+$K_8$ ($\Z_7$ $133$-orth) & $(5/18, 3/11, 5/21)$ & $S = (89152560,\allowbreak 37482991,\allowbreak 15827021,\allowbreak 5641573)$; $W = (177900800,\allowbreak 74466000,\allowbreak 33919236)$; $U = 8 S_{0..2}$ & $\frac{805939}{12736080} \approx 0.06328$ vs.\ $(\frac{2119}{5040})^3 \approx 0.07432$ \\[3pt]
+$K_9$ ($\AGL(1,\F_8)$) & $(11/40, 10/37, 1/4)$ & $S = (743178240,\allowbreak 307574784,\allowbreak 127958016,\allowbreak 47775744)$; $W = (1680756480,\allowbreak 691584768,\allowbreak 299022912)$; $U = 9 S_{0..2}$ & $\frac{9}{140} \approx 0.06429$ vs.\ $(\frac{16687}{40320})^3 \approx 0.07089$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Explicit Constructions for \texorpdfstring{$K_4$}{K4}, \texorpdfstring{$K_5$}{K5}, and \texorpdfstring{$K_6$}{K6} (Full Kernel Enumeration)}
+
+\paragraph{$K_4$ ($m = 3$, $4$-phase $28$-sequence strategy).}
+For $m = 3$, any $3$-phase Latin-transversal family has $c = 1$ (since $L$ on $\Z_3$ has only $3$ transversals), incurring the repeat-atom obstruction of Theorem~\ref{thm:threshold}(i). Moving to $k = 4$ phases resolves this cleanly: we construct $28$ canonical $4$-tour sequences with integer weights $w_i \in \{1, 2\}$ ($\sum_{i=1}^{28} w_i = 36$), partitioned into $12$ balanced $(t_1, t_2)$ blocks of weight~$3$ each and symmetrized uniformly under $S_3$ ($168$ expanded sequences). Summing over all $36 \times 36 \times 36 = 46{,}656$ weighted canonical tuples (proved inside Lean via \code{totalStats\_eq}) reduces the $4$-phase survival from $(1/2)^4 = 0.0625$ to $2776/46656 = 347/5832 \approx 0.05950$, achieving $\Rdist^{\mathrm{dyn}} = 312{,}453{,}938{,}641{,}307 / 91{,}303{,}431{,}424{,}192 \approx 3.4221489134$ ($\Runcond^{\mathrm{dyn}} = 937{,}361{,}815{,}923{,}921 / 365{,}213{,}725{,}696{,}768 \approx 2.5666116851$). This improves on $R_{\AW}(4) = (15 + \sqrt{681})/12 \approx 3.4246647251$ by $+0.0025158117$, exceeding Weber's~\cite{weber2009anderson} pioneering $K_4$ improvement ($+0.000146683$) by $17.15\times$ and the globally $\theta^*$-optimized $\FSD(4)$ improvement ($+0.001248727$, from~\cite{cembrano2026faster}) by $2.015\times$. (Our C optimizer also finds $5$-phase and $4$-block $L=12$ strategies reaching $\Rdist \approx 3.421767$, i.e., $2.32\times$ $\FSD(4)$; we certify the compact $28$-sequence $4$-phase construction for its clean algebraic structure.)
+
+\paragraph{$K_5$ ($m = 4$, $8$-sequence $A_4 \cong \AGL(1, \F_4)$ strategy).}
+For $m = 4$, the $k = 3$ affine pencil over $\F_4$ has $|U| = 4 - 3 + 1 = 2$ and $M = 4 \cdot 2 = 8$ unweighted canonical $3$-tour sequences, all lying inside the alternating group $A_4 \subset S_4$ (Table~\ref{tab:k5_a4}: $4$ sequences from the Klein four-group $V_4 \triangleleft A_4$, and $4$ from $3$-cycles in $A_4 \setminus V_4$). Symmetrized under $S_4$ ($192$ equiprobable schedules), exhaustive evaluation of all $24 \times 24 \times 8 \times 8 = 36{,}864$ tuples inside Lean (\code{totalStats\_eq}) drops $3$-phase survival from $(11/24)^3 \approx 0.09628$ ($\AW(5)$) and $5/54 \approx 0.09259$ ($\FSD(5)$) down to $7/96 \approx 0.07292$ ($6.33\times$ the survival drop of $\FSD(5)$). With $p = (3/10, 7/24, 4/17)$, $\Rdist^{\mathrm{dyn}} = 2{,}979{,}812{,}177 / 708{,}631{,}196 \approx 4.2050253980$ ($\Runcond^{\mathrm{dyn}} = 2{,}979{,}812{,}177 / 885{,}788{,}995 \approx 3.3640203184$), beating $R_{\AW}(5) = (17 + \sqrt{1135})/12 \approx 4.2241467547$ by $5.23\times$ exact optimal $\FSD(5)$ ($22.28\times$ CFK Theorem~2 LB). Even constant $p = 5/17$ yields the compact fraction $\Rdist^{\mathrm{const}} = 132{,}797 / 31{,}566 \approx 4.2069631882$ ($4.70\times$ optimal $\FSD(5)$).
+
+\begin{table}[t]
+\centering
+\caption{The $8$ unweighted canonical $3$-tour sequences in $A_4 \cong \AGL(1, \F_4)$ for $K_5$ (top, in $1$-based local labels $\{1, 2, 3, 4\}$) and the $3$ affine cosets ($15$ unweighted sequences) in $\AGL(1, \F_5) = F_{20}$ for $K_6$ (bottom, parameterized by $b \in \F_5$).}
+\label{tab:k5_a4}
+\small
+\begin{tabular}{@{}r l l l l@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{(a) $K_5$ ($m = 4$): $8$-Sequence $A_4$ Family}} \\
+\midrule
+\# & Tour 1 ($t_0$) & Tour 2 ($t_1$) & Tour 3 ($t_2$) & Subgroup Structure \\
+\midrule
+1 & $(1,2,3,4)$ & $(1,2,3,4)$ & $(2,1,4,3)$ & $V_4 \triangleleft A_4$ \\
+2 & $(1,2,3,4)$ & $(2,1,4,3)$ & $(4,3,2,1)$ & $V_4 \triangleleft A_4$ \\
+3 & $(1,2,3,4)$ & $(3,4,1,2)$ & $(3,4,1,2)$ & $V_4 \triangleleft A_4$ \\
+4 & $(1,2,3,4)$ & $(4,3,2,1)$ & $(1,2,3,4)$ & $V_4 \triangleleft A_4$ \\
+5 & $(1,2,3,4)$ & $(1,3,4,2)$ & $(4,1,3,2)$ & $A_4 \setminus V_4$ ($3$-cycles) \\
+6 & $(1,2,3,4)$ & $(2,4,3,1)$ & $(1,4,2,3)$ & $A_4 \setminus V_4$ ($3$-cycles) \\
+7 & $(1,2,3,4)$ & $(3,1,2,4)$ & $(3,2,4,1)$ & $A_4 \setminus V_4$ ($3$-cycles) \\
+8 & $(1,2,3,4)$ & $(4,2,1,3)$ & $(2,3,1,4)$ & $A_4 \setminus V_4$ ($3$-cycles) \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{(b) $K_6$ ($m = 5$): $15$-Sequence $\AGL(1, \F_5)$ Family ($b \in \F_5$)}} \\
+\midrule
+Coset & Tour 1 ($t_0(x)$) & Tour 2 ($t_1(x)$) & Tour 3 ($t_2(x)$) & Size \\
+\midrule
+1 & $x$ & $x + b \pmod 5$ & $2x + 2b + 2 \pmod 5$ & $5$ \\
+2 & $x$ & $3x + b \pmod 5$ & $4x + 3b + 4 \pmod 5$ & $5$ \\
+3 & $x$ & $4x + b \pmod 5$ & $x + 4b + 1 \pmod 5$ & $5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{$K_6$ ($m = 5$, $15$-sequence $\AGL(1, \F_5)$ strategy).}
+For $m = 5$, the $k = 3$ affine pencil over $\F_5$ has $|U| = 3$ and $M = 15$ unweighted canonical schedules organized into $3$ affine cosets of size~$5$ inside the Frobenius group $\AGL(1, \F_5) = F_{20} \subset S_5$ (Table~\ref{tab:k5_a4}(b)). Using a Lean-proved $S_4$-orbit reduction of all $120 \times 120 \times 15 \times 15 = 3{,}240{,}000$ tuples (\code{totalStats\_eq}), $3$-phase survival drops from $(53/120)^3 \approx 0.086156$ ($\AW(6)$) and $439{,}471 / 5{,}184{,}000 \approx 0.084775$ ($\FSD(6)$) to $139/1800 \approx 0.077222$ ($6.47\times$ the survival drop of $\FSD(6)$). With $p = (9/31, 2/7, 13/50)$, $\Rdist^{\mathrm{dyn}} = 41{,}333{,}092{,}222 / 8{,}192{,}557{,}945 \approx 5.0451998630$ ($\Runcond^{\mathrm{dyn}} = 20{,}666{,}546{,}111 / 4{,}915{,}534{,}767 \approx 4.2043332192$), beating $R_{\AW}(6) = (385 + \sqrt{686{,}305})/240 \approx 5.0559803003$ by $5.56\times$ exact optimal $\FSD(6)$, $4.32\times$ the phase-advancing upgrade of $\FSD(6)$ ($5.0534873098$), and $68.86\times$ the CFK Theorem~2 lower bound.
+
+\subsection{Explicit Constructions for \texorpdfstring{$K_7$}{K7}, \texorpdfstring{$K_8$}{K8}, and \texorpdfstring{$K_9$}{K9} (Hybrid Certification)}
+
+\paragraph{$K_7$ ($m = 6$, Euler's non-MOLS order via \code{MC6\_05}).}
+Using the $24$ transversals of the non-group Latin square \code{MC6\_05} (Proposition~\ref{prop:four_bases}(3), Table~\ref{tab:mc6_05_trans}), exhaustive exact enumeration over all $2{,}488{,}320$ $S_5$-reduced tuples yields $S_3 / S_0 = 371/5184 \approx 0.071566$ (versus $(103/240)^3 \approx 0.079047$ for $\AW(7)$) and exact non-shift-invariant $U_2 = 3{,}264{,}384 = 7S_2 - 1{,}200$ (Remark~\ref{rem:mc6_u2_failure}). With $p = (2/7, 7/25, 1/4)$, $\Rdist^{\mathrm{dyn}} = 7{,}208{,}267 / 1{,}227{,}465 \approx 5.8724827184$ ($\Runcond^{\mathrm{dyn}} = 14{,}416{,}534 / 2{,}864{,}085 \approx 5.0335566158$), improving on $R_{\AW}(7) = (2574 + \sqrt{34{,}771{,}716})/1440 \approx 5.8824685421$ by $+0.0099858237$ ($258.2\times$ the CFK Theorem~2 LB; $> 257\times$ proved in Lean).
+
+\paragraph{$K_8$ ($m = 7$, $\AGL(1, \F_7)$ vs.\ all $133$ orthomorphisms of $\Z_7$).}
+Order $m = 7$ reveals an instructive phenomenon beyond affine pencils. First, the $k = 3$ affine pencil $\AGL(1, \F_7)$ ($M = 35$, $|U| = 5$) yields $S_3 / S_0 = 59{,}069 / 882{,}000 \approx 0.066972$ (versus $(2119/5040)^3 \approx 0.074319$) and $\Rdist^{\mathrm{dyn}} = 5{,}490{,}134{,}642{,}504{,}829 / 819{,}937{,}972{,}882{,}756 \approx 6.6957926381$, beating $R_{\AW}(8) = (19873 + \sqrt{2{,}281{,}730{,}689})/10080 \approx 6.7103635668$ by $+0.0145709288$ ($1{,}239.2\times$ CFK LB).
+
+However, the cyclic group $\Z_7$ admits exactly $133$ orthomorphisms ($19$ shift orbits of size~$7$, cell-balanced with $c = 19$; cf.\ Evans~\cite{evans2018orthogonal}), including $14$ \emph{non-linear} shift orbits beyond the $5$ linear $\AGL(1, \F_7)$ orbits. Using all $133$ orthomorphisms (enumerated exactly over $19 \times 133 \times 35{,}280 = 89{,}152{,}560$ $S_6$- and shift-orbit-reduced tuples, with $U_j = 8 S_j$ by Proposition~\ref{prop:uj_identity}) drops $S_3 / S_0$ further to $805{,}939 / 12{,}736{,}080 \approx 0.063280$ and lowers $\Rdist$ by an additional $-0.007735$:
+\begin{align*}
+  \Rdist^{\mathrm{dyn}}(K_8) &\;=\; \frac{19{,}716{,}330{,}334{,}455}{2{,}947{,}990{,}619{,}392} \;\approx\; 6.6880573516, \\
+  \Runcond^{\mathrm{dyn}}(K_8) &\;=\; \frac{19{,}716{,}330{,}334{,}455}{3{,}369{,}132{,}136{,}448} \;\approx\; 5.8520501826,
+\end{align*}
+an improvement of $+0.0223062152$ over $R_{\AW}(8)$—$+53.1\%$ larger than $\AGL(1, \F_7)$ and $1{,}897.1\times$ the CFK Theorem~2 lower bound ($> 1{,}896\times$ proved in Lean). Intuitively, while both families share the exact same first moment $\E[|E(H)|] = 19 = 3 \cdot 7 - 2$, the larger $133$-orthomorphism family reduces both the self-repeat probability ($1/133$ vs.\ $1/35$) and the second-order variance of the rook counts $r_d(H^-)$ across phases.
+
+\paragraph{$K_9$ ($m = 8$, $\AGL(1, \F_8)$ $48$-transversal strategy).}
+Using the $48$-element affine family \code{f8CellBalanced} over $\F_8 = \F_2[x]/(x^3 + x + 1)$ (Proposition~\ref{prop:four_bases}(4)), exact enumeration over all $8 \cdot 8! \cdot 48^2 = 743{,}178{,}240$ $S_7$-reduced tuples—independently cross-checked for $S_0, \dots, S_3$ and $W_0$ by a pure-Python rook-polynomial DP using~\eqref{eq:rook_formula} with zero tuple-enumeration dependence, and confirming $U_j = 9 S_j$ identically—yields the compact rational survival probability $S_3 / S_0 = 9/140 \approx 0.064286$ (versus $(16687/40320)^3 \approx 0.070888$ for $\AW(9)$). With $p = (11/40, 10/37, 1/4)$,
+\begin{align*}
+  \Rdist^{\mathrm{dyn}}(K_9) &\;=\; \frac{6{,}918{,}440{,}021{,}831}{919{,}645{,}000{,}704} \;\approx\; 7.5229463723, \\
+  \Runcond^{\mathrm{dyn}}(K_9) &\;=\; \frac{6{,}918{,}440{,}021{,}831}{1{,}034{,}600{,}625{,}792} \;\approx\; 6.6870634420,
+\end{align*}
+improving on $R_{\AW}(9) \approx 7.5383856251$ by $+0.0154392528$, which is $3{,}700.77\times$ the CFK Theorem~2 lower bound ($> 3{,}700\times$ proved in Lean, including an internal Lean derivative-sign proof \code{k9\_aw\_deriv\_neg\_le\_027525} certifying $p^*_{\AW}(9) > 0.27525$). Constant $p = 3/11$ yields $\Rdist^{\mathrm{const}}(K_9) = 616{,}785{,}437 / 81{,}983{,}232 \approx 7.5233120475$ ($3{,}613.12\times$ CFK LB).
+
+% =============================================================================
+\section{Formal Verification Architecture, Trust Boundary, and Open Problems}
+\label{sec:lean_open}
+% =============================================================================
+
+\subsection{Standalone Lean~4.36.0 Verification and Explicit Trust Boundary}
+
+To eliminate transcription, rational-arithmetic, or boundary-case errors across the general combinatorial theory and six concrete record graphs, all core theorems, algebraic reductions, Bellman renewal systems, and record inequalities have been formalized in standalone, zero-Mathlib Lean~4.36.0~\cite{demoura2021lean4} (\code{Init} only, zero \code{sorry}, zero \code{native\_decide}, and strictly standard axioms \code{[propext, Classical.choice, Quot.sound]} or empty). Across the six companion modules, the formalization totals $8{,}137$ lines of Lean~4 code.
+
+To maintain strict transparency for peer review, Table~\ref{tab:trust_boundary} demarcates the exact boundary between what is checked inside the Lean~4.36.0 kernel and what is verified externally by zero-dependency Python and C suites:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{End-to-end finite-combinatorial kernel proofs ($K_4, K_5, K_6$):} The modules \code{Symmetric\-Rendezvous\-K4.lean}, \code{Symmetric\-Rendezvous\-K5.lean}, and \code{Symmetric\-Rendezvous\-K6.lean} prove \code{totalStats\_eq} \emph{inside the Lean kernel} over all $46{,}656$, $36{,}864$, and $3{,}240{,}000$ tuples respectively (via kernel-proved group/orbit factorizations with zero \code{native\_decide}), together with private-labeling bijections, $S_m$-relabeling bijections, zero-communication synchronization, step-level meeting soundness, Bellman existence/uniqueness, and strict record inequalities.
+  \item \textbf{Hybrid kernel + external exact enumeration ($K_7, K_8, K_9$):} The modules \code{Symmetric\-Rendezvous\-AllN.lean} ($2{,}674$ lines), \code{Symmetric\-Rendezvous\-Latin\-AllN.lean} ($1{,}153$ lines), and \code{Symmetric\-Rendezvous\-Agl\-Family.lean} ($1{,}477$ lines) prove all general combinatorial theorems (\code{latin\_three\_way\_collapse}, \code{cell\_balanced\_exact\_mean\_edges}, \code{kronecker\_cell\_balanced}, \code{twisted\_2p\_cell\_balanced}, \code{universal\_all\_m\_ge\_3\_latin\_collapse}, \code{pencil\_exact\_mean\_edges}, and \code{universal\_affine\_pencil\_all\_primes}), global rational $\AW(n)$ lower bounds, Bellman fixed-point existence/uniqueness, and record inequalities inside Lean, while the integer moment counts $(S, W, U)$ over $2.49\text{M}$ ($K_7$), $43.2\text{M}$/$89.2\text{M}$ ($K_8$), and $743.2\text{M}$ ($K_9$) tuples are computed externally by exact C and pure-Python enumerators—and for $K_9$, independently cross-checked for $S_0, \dots, S_3$ and $W_0$ via a separate pure-Python rook-polynomial DP~\eqref{eq:rook_formula} with zero tuple-enumeration code shared.
+  \item \textbf{$p^*_{\AW}(n)$ monotonicity boundary:} For $K_9$, the derivative sign lemma \code{k9\_aw\_deriv\_neg\_le\_027525} certifying $p^*_{\AW}(9) > 0.27525$ (needed to upper-bound the CFK Theorem~2 formula~\eqref{eq:cfk_thm2}) is proved inside Lean; for $K_7$ and $K_8$, the corresponding lower bounds $p^*_{\AW}(7) > 0.2842$ and $p^*_{\AW}(8) > 0.2791$ are verified externally to $60$ decimal digits in \code{verify.py}.
+  \item \textbf{End-to-end probabilistic validation:} Every repository's \code{verify.py} includes a literal unreduced two-player Monte Carlo simulation ($100{,}000$--$500{,}000$ trials, tracking independent local player phases with zero shared state and zero symmetry reduction), confirming $0$ phase desynchronizations and statistical agreement with the exact rational Bellman fixed points. In $K_4, K_5, K_6$, \code{verify.py} additionally expands the canonical family by all $m!$ relabelings ($168$, $192$, $1{,}800$ schedules) on fixed private labelings $(\pi_1, \pi_2)$ and confirms bit-for-bit agreement with the canonical moments.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Formalization scope and trust boundary across the six standalone Lean~4.36.0 modules (\code{Init} only, $8{,}137$ total lines, $0$ \code{sorry}, $0$ \code{native\_decide}, strictly standard axioms) and companion zero-dependency Python/C verifiers.}
+\label{tab:trust_boundary}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}l r >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Module} & \textbf{Lines} & \textbf{Proved Inside Lean~4.36.0 Kernel} & \textbf{Verified Externally (Python / C)} \\
+\midrule
+\code{K4} & $723$ & Bijections, $S_3$ relabeling, sync, \textbf{full $46{,}656$-tuple \code{totalStats\_eq}}, Bellman witness/unique, beats $\AW(4)$ \& $> 2\times$ $\FSD(4)$. & $S_4$ edge-transitivity, $168$-seq fixed-labeling check, exact $\FSD(4)$ opt, $100\text{k}$ literal MC ($0$ desyncs). \\[3pt]
+\code{K5} & $805$ & $S_4$ bijections/relabeling, sync, \code{meetTT\_sound}, \textbf{full $36{,}864$-tuple \code{totalStats\_eq}}, Bellman, $> 5.2\times$ $\FSD(5)$. & $S_5$ transitivity, $192$-seq fixed-labeling check, exact $\FSD(5)$ ($S_3 = 5/54$), $100\text{k}$ MC ($0$ desyncs). \\[3pt]
+\code{K6} & $1{,}305$ & $S_5$ completeness/relabeling, sync, \textbf{full $3.24\text{M}$-tuple \code{totalStats\_eq}} ($S_4$ orbit reduction), Bellman, $> 5.55\times$ $\FSD(6)$. & $S_6$ transitivity, $1{,}800$-seq fixed-labeling check, exact $\FSD(6)$ \& adv opt, $100\text{k}$ MC ($0$ desyncs). \\[3pt]
+\code{LatinAllN} & $1{,}153$ & 3-way collapse, cell-balanced mean, all-odd family, \code{MC6\_05} ($24$ distinct trans., $c=4$, $9{,}216$), $\AW(7,8)$ global LBs, Bellman, $K_7$/$K_8$ bounds. & $2.49\text{M}$-tuple $K_7$ (Python, incl.\ exact $U_2$), $89.2\text{M}$-tuple $K_8$ (C), $60$-digit $p^*_{\AW}(7,8)$, literal MC ($0$ desyncs). \\[3pt]
+\code{AglFamily} & $1{,}477$ & Universal $k$-phase affine pencil over \code{FinField}, constructive \code{FinField (Fin p)} for all primes $p$, $\F_4$/$\F_7$, $\AW(8)$ LB, Bellman, $K_8$ bounds. & $43.2\text{M}$-tuple $K_8$ bitmask enum., $U_j = 8S_j$, $60$-digit $p^*_{\AW}(8)$, $200\text{k}$ MC ($0$ desyncs), $\Omega(1)$ limits \& $\F_5 \times \F_7$. \\[3pt]
+\code{AllN} & $2{,}674$ & 3-way collapse, Kronecker closure, all $5$ base families (incl.\ \code{twisted\_2p\_cell\_balanced} for all odd primes $p \ge 5$), \code{universal\_all\_m\_ge\_3\_latin\_collapse}, $\F_8$ ($50{,}688$), $\AW(9)$ global LB \textbf{and} $p^*_{\AW}(9) > 0.27525$ derivative proof, Bellman, $> 3{,}700\times$ CFK LB. & $743.2\text{M}$-tuple $K_9$ moments ($S, W, U=9S$, C) + independent pure-Python rook-DP for $S_0..S_3, W_0$; $60$-digit $\AW(9)$/CFK; $500\text{k}$ C + $25\text{k}$ Python MC ($0$ desyncs); $K_{11}$ twisted rook-DP. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Open Problems}
+
+Our results suggest four natural directions for future work in discrete mathematics and search theory:
+
+\begin{openproblem}[Universal $\Omega(1)$ Rendezvous Gain for Every $n \ge 4$]
+Theorem~\ref{thm:universal_all_m} constructs cell-balanced Latin-transversal families achieving $\E[|E(H)|] = 3m - 2$ for every $m \ge 3$, while Theorem~\ref{thm:agl_pencil} establishes an $\Omega(1)$ additive rendezvous gain over $R_{\AW}(K_{q+1})$ along all prime powers $q$ (and Remark~\ref{rem:product_rings} extends this to prime-power products). Does there exist a single uniform construction of cell-balanced Latin-transversal families $(L_m, \mu_m)$ satisfying the vanishing-repeat-atom and second-moment criterion of Theorem~\ref{thm:threshold}(ii) ($\Prob[a = b] = o(1/m)$, $\E[\eqc^2] = O(1)$) for \emph{every} sufficiently large integer $m$, thereby proving $\liminf_{n \to \infty} (R_{\AW}(K_n) - R_s(K_n)) > 0$ along all integers $n$?
+\end{openproblem}
+
+\begin{openproblem}[Optimal Orthomorphism Families on $\Z_m$]
+On $K_8$ ($m = 7$), expanding from the $35$ linear orthomorphisms of $\AGL(1, \F_7)$ to all $133$ orthomorphisms of $\Z_7$ increases the gain over $R_{\AW}(8)$ by $+53.1\%$ (from $+0.01457$ to $+0.02231$) despite both families having identical first moment $\E[|E(H)|] = 19$. What is the asymptotic behavior of the full orthomorphism family of $\Z_p$ as $p \to \infty$ (cf.\ Wanless~\cite{wanless2011transversals} and Evans~\cite{evans2018orthogonal}), and does its limiting gain over Anderson--Weber strictly exceed the $3$-phase affine pencil constant $+0.0170944$ (or even the $k \to \infty$ affine limit $\approx +0.02793$)?
+\end{openproblem}
+
+\begin{openproblem}[Asymptotic Leading Slope of $R_s(K_n) / n$]
+Both Cembrano, Fischer, and Klimm~\cite{cembrano2026faster} ($\Theta(n^{-8})$ lower bound) and our $k$-phase affine pencil family ($\Omega(1)$ additive gain) preserve the Anderson--Weber leading slope $\lim_{n \to \infty} R(K_n)/n = c_{\AW} \approx 0.8288849738$. Does the optimal symmetric rendezvous value satisfy $\liminf_{n \to \infty} R_s(K_n) / n < c_{\AW}$, or is $c_{\AW}$ the exact asymptotic leading constant?
+\end{openproblem}
+
+\begin{openproblem}[Multi-Phase $k \ge 4$ Collapse Beyond Finite Fields]
+For $k = 3$, Latin squares with transversals break the prime-power barrier completely (Theorem~\ref{thm:universal_all_m}). For $k \ge 4$, exact $k$-way fixed-point collapse corresponds to a tuple of $k - 2$ mutually orthogonal Latin squares (or $k - 2$ pairwise orthogonal complete mappings; Colbourn and Dinitz~\cite{colbourn2007handbook}). Can MOLS constructions for composite orders (Bose, Shrikhande, and Parker~\cite{bose1960further}) yield cell-balanced $k$-phase collapse families ($k \ge 4$) on non-prime-power orders $m \ge 10$ with $\Prob[a = b] = O(m^{-2})$?
+\end{openproblem}
+
+% =============================================================================
+\section*{Reproducibility and AI-Assistance Disclosure}
+\label{sec:disclosure}
+% =============================================================================
+
+\paragraph{Code and Verification Artifacts.}
+All standalone Lean~4.36.0 proofs, exact C enumerators, rook-polynomial dynamic programs, and zero-dependency Python verification suites are archived in six public repositories:
+{\small
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item \url{https://github.com/jrobert1430-cyber/symmetric-rendezvous-all-n} (Theorem~\ref{thm:universal_all_m}, Theorem~\ref{thm:twisted_2p}, $K_9$ record, $2{,}674$ lines);
+  \item \url{https://github.com/jrobert1430-cyber/symmetric-rendezvous-latin-all-n} (Theorem~\ref{thm:three_way_collapse}, \code{MC6\_05} $K_7$ record, $\Z_7$ $133$-orthomorphism $K_8$ record, $1{,}153$ lines);
+  \item \url{https://github.com/jrobert1430-cyber/symmetric-rendezvous-agl-family} (Theorem~\ref{thm:agl_pencil}, $\AGL(1, \F_7)$ $K_8$ record, $\Omega(1)$ asymptotics, $1{,}477$ lines);
+  \item \url{https://github.com/jrobert1430-cyber/symmetric-rendezvous-k4-record} ($K_4$ record, $723$ lines);
+  \item \url{https://github.com/jrobert1430-cyber/symmetric-rendezvous-k5-record} ($K_5$ record, $805$ lines);
+  \item \url{https://github.com/jrobert1430-cyber/symmetric-rendezvous-k6-record} ($K_6$ record, $1{,}305$ lines).
+\end{itemize}
+}
+Every Lean module compiles with zero warnings in under $5$\,s via
+\begin{center}
+  \code{ELAN\_TOOLCHAIN=leanprover/lean4:v4.36.0 lean <file>.lean}
+\end{center}
+and every repository includes a self-contained \code{verify.py} requiring only the Python standard library (and \code{gcc -O3} for the $K_8$/$K_9$ C enumerators).
+
+\paragraph{AI-Assistance Disclosure.}
+In developing the combinatorial search programs, twisted-$L_{2p}$ orbit discovery, Lean~4.36.0 formalizations, verification suites, and manuscript exposition, the author used custom locally trained reasoning models and automated verification harnesses alongside general-purpose large language model assistants (Gemini and Claude) for proof engineering, literature cross-checking, and manuscript editing. Every combinatorial theorem, exact rational fraction, Bellman fixed point, and record inequality in this manuscript is independently verified either by the standalone Lean~4.36.0 kernel (zero \code{sorry}, zero \code{native\_decide}, standard axioms only) or by exact integer C/Python enumeration and rook-polynomial dynamic programming; no language model or external service is required to verify any claim.
+
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}
+
