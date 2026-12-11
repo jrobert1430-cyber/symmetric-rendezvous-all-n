@@ -57,13 +57,27 @@
 
 \title{\Large\textbf{Latin-Transversal Three-Way Collapse, Affine Pencils,\\and Certified Records for Symmetric Rendezvous\\on Complete Graphs $K_n$}}
 
-\author{Josh Roberts\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0005-6232-3934}{0009-0005-6232-3934}. See the Reproducibility and AI-Assistance Disclosure section at the end of the paper.}}
+\author{Josh Roberts\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0005-6232-3934}{0009-0005-6232-3934}. Human research director and accountable author; mathematical discovery, formal verification, and primary manuscript drafting were carried out with autonomous AI agents (see the Authorship, Methodology, and Verification Notice on page~1 and the full disclosure section at the end of the paper).}}
 
 \date{December 11, 2026}
 
 \begin{document}
 \maketitle
 
+\noindent\fcolorbox{black!25}{black!3}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\footnotesize
+\setlength{\parskip}{3pt}%
+\noindent\textbf{Authorship, Methodology, and Verification Notice.}
+
+\noindent\textbf{Human author (Josh Roberts):} Problem selection and formulation, research direction, design and operation of the automated discovery and formal-verification pipeline, review of results and framing, and full scholarly accountability for this manuscript.
+
+\noindent\textbf{AI agents and automated systems:} Autonomous mathematical exploration, proof-strategy search, construction of the formal Lean~4.36.0 proofs and deterministic verification scripts, literature cross-checking, and primary drafting of the \LaTeX{} exposition (using general-purpose AI reasoning/coding agents alongside custom local verification harnesses).
+
+\noindent\textbf{Evaluation lens for readers and referees:} No mathematical claim in this paper rests on human or AI authority. Every theorem is independently checkable from the self-contained proofs below and the accompanying machine-checked artifacts (six standalone zero-Mathlib Lean~4.36.0 modules totaling $8{,}137$ lines, exact integer C enumerators, rook-polynomial dynamic programs, and self-contained Python \code{verify.py} suites). Readers and referees should evaluate the work strictly on the faithfulness of the formal definitions to the cited literature, the mathematical validity of the proofs, and the reproducibility of the verification artifacts. See the full \hyperref[sec:disclosure]{Authorship, AI-Agent Role, and Reproducibility Disclosure} at the end of the paper.
+\end{minipage}}
+
+\medskip
 \begin{abstract}
 In Alpern's discrete symmetric rendezvous search game on the complete graph $K_n$ ($n = m + 1 \ge 4$), two anonymous players start at distinct vertices with independent uniformly random private labelings of the remaining $m$ vertices and execute identical randomized strategies without communication to minimize the expected meeting time $\Rdist(K_n)$. Anderson and Weber (1990) introduced the benchmark i.i.d.\ block-of-$m$ tour strategy $\AW(n)$, which Weber (2012) proved optimal on $K_3$ ($\Rdist(K_3) = 5/2$) after first disproving its optimality on $K_4$ (Weber, 2009); Cembrano, Fischer, and Klimm (2026) recently proved $\AW(n)$ suboptimal for every finite $n \ge 5$ and uniformly for all $n \ge 4$, with an analytical improvement lower bound $\Delta \ge 483(1-\theta)^6 / (n-1)^8$.
 
@@ -1081,11 +1095,17 @@ For $k = 3$, Latin squares with transversals break the prime-power barrier compl
 \end{openproblem}
 
 % =============================================================================
-\section*{Reproducibility and AI-Assistance Disclosure}
-\label{sec:disclosure}
+\phantomsection\label{sec:disclosure}
+\section*{Authorship, AI-Agent Role, and Reproducibility Disclosure}
 % =============================================================================
 
-\paragraph{Code and Verification Artifacts.}
+\paragraph{Human Author Role (Josh Roberts).}
+Josh Roberts conceived and formulated the research program, selected the symmetric rendezvous search problem on complete graphs $K_n$, directed the automated discovery and formal-verification pipeline, reviewed all combinatorial constructions, rational certificates, and framing, and assumes full scholarly accountability for the manuscript.
+
+\paragraph{AI Agent and Automated System Role.}
+Autonomous AI agents and automated verification harnesses carried out combinatorial search program development, twisted-$L_{2p}$ orbit discovery, proof-strategy search, construction of the Lean~4.36.0 formalizations and verification suites, literature cross-checking, and primary drafting and editing of the \LaTeX{} exposition (using general-purpose large language model reasoning/coding assistants, including Gemini and Claude, alongside custom locally trained reasoning models and automated verification harnesses). Every combinatorial theorem, exact rational fraction, Bellman fixed point, and record inequality in this manuscript is independently verified either by the standalone Lean~4.36.0 kernel (zero \code{sorry}, zero \code{native\_decide}, standard axioms only) or by exact integer C/Python enumeration and rook-polynomial dynamic programming; no language model or external service is required to verify any claim.
+
+\paragraph{Code, Machine Verification, and Reproducibility.}
 All standalone Lean~4.36.0 proofs, exact C enumerators, rook-polynomial dynamic programs, and zero-dependency Python verification suites are archived in six public repositories:
 {\small
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt]
@@ -1102,9 +1122,6 @@ Every Lean module compiles with zero warnings in under $5$\,s via
   \code{ELAN\_TOOLCHAIN=leanprover/lean4:v4.36.0 lean <file>.lean}
 \end{center}
 and every repository includes a self-contained \code{verify.py} requiring only the Python standard library (and \code{gcc -O3} for the $K_8$/$K_9$ C enumerators).
-
-\paragraph{AI-Assistance Disclosure.}
-In developing the combinatorial search programs, twisted-$L_{2p}$ orbit discovery, Lean~4.36.0 formalizations, verification suites, and manuscript exposition, the author used custom locally trained reasoning models and automated verification harnesses alongside general-purpose large language model assistants (Gemini and Claude) for proof engineering, literature cross-checking, and manuscript editing. Every combinatorial theorem, exact rational fraction, Bellman fixed point, and record inequality in this manuscript is independently verified either by the standalone Lean~4.36.0 kernel (zero \code{sorry}, zero \code{native\_decide}, standard axioms only) or by exact integer C/Python enumeration and rook-polynomial dynamic programming; no language model or external service is required to verify any claim.
 
 {\small
 \bibliographystyle{plainnat}
