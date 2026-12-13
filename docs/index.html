@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Symmetric Rendezvous on Complete Graphs Kₙ (All n ≥ 4) — Lean 4.36.0 &amp; Exact K₉ Record</title>
+  <meta name="description" content="Standalone Lean 4.36.0 formalization of the Universal Cell-Balanced Latin-Transversal Three-Way Collapse Theorem for all complete graphs Kₙ (n ≥ 4) and exact K₉ world-record certificate.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --ok: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      color: #f8fafc;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    p, li { color: var(--text); }
+    .lead {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ok);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat .v { font-size: 1.45rem; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+    .stat .v.bad { color: var(--danger); }
+    .stat .v.good { color: var(--ok); }
+    .stat .v.info { color: var(--accent); }
+    .stat .s { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    figure {
+      margin: 26px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 10px; padding: 0 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.92rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #172033; color: #cbd5e1; font-weight: 600; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+    .pill-bad { color: var(--danger); font-weight: 600; }
+    .pill-good { color: var(--ok); font-weight: 600; }
+    .pill-info { color: var(--accent); font-weight: 600; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+    pre code { background: none; padding: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+    .btn:hover { background: #263449; text-decoration: none; }
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Lean 4.36.0 Formalization &amp; Exact Combinatorial Certificate</div>
+  <h1>Symmetric Rendezvous on Complete Graphs <code>Kₙ</code> (All <code>n ≥ 4</code>)</h1>
+  <p class="lead">Universal Cell-Balanced Latin-Transversal Three-Way Collapse Theorem across every order <code>m ≥ 3</code> (including Euler's non-MOLS order <code>m = 6</code> and all <code>m ≡ 2 (mod 4)</code>) plus an exact certified world record on <code>K₉</code> (<code>AGL(1, F₈)</code>).</p>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/jrobert1430-cyber/symmetric-rendezvous-all-n">GitHub Repository</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/symmetric-rendezvous-all-n/blob/main/SymmetricRendezvousAllN.lean">SymmetricRendezvousAllN.lean</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/symmetric-rendezvous-all-n/blob/main/verify.py">verify.py</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/symmetric-rendezvous-all-n/blob/main/paper/main.pdf">Manuscript PDF (28 pp)</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/symmetric-rendezvous-all-n/blob/main/audit/BLIND_CRITIC_AUDIT.md">Blind-Critic Audit</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/symmetric-rendezvous-all-n/blob/main/audit/MANUSCRIPT_QA_SIGNOFF.md">QA Signoff</a>
+  </div>
+
+  <div class="callout">
+    <strong>Plain-English Bottom Line:</strong> Two players dropped at distinct vertices of a complete graph <code>Kₙ</code> without shared labels or communication can correlate 3-phase tours using a cell-balanced Latin-square schedule. This project proves in <strong>Lean 4.36.0</strong> (<code>0 sorry</code>, <code>0 Mathlib</code>, <code>0 native_decide</code>) that a cell-balanced Latin-transversal family achieving exact three-way fixed-point collapse and exact mean <code>3m − 2</code> forbidden edges (beating the independent 3-phase baseline <code>3m − 3</code> by <strong>+1 full edge</strong>) exists constructively for <strong>every</strong> <code>n = m + 1 ≥ 4</code>. On <code>K₉</code> (<code>m = 8</code>, <code>AGL(1, F₈)</code> with <code>48</code> transversals), it certifies an exact distinct-start expected meeting time of <code>7.5229463723</code> (<code>6918440021831 / 919645000704</code>), beating Anderson–Weber <code>AW(9)</code> (<code>7.5383856251</code>) by <code>+0.0154392528</code> — <strong><code>3,700.77×</code></strong> the CFK (2026) Theorem 2 lower bound.
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Universal Lean Theorem</div>
+      <div class="v good">All n ≥ 4</div>
+      <div class="s">Every m ≥ 3 · 0 sorry · 0 Mathlib</div>
+    </div>
+    <div class="stat">
+      <div class="k">Exact Mean Edges</div>
+      <div class="v info">3m − 2</div>
+      <div class="s">+1.0 full edge vs. 3m − 3 baseline</div>
+    </div>
+    <div class="stat">
+      <div class="k">K₉ Certified Dynamic</div>
+      <div class="v good">7.522946</div>
+      <div class="s">6918440021831 / 919645000704</div>
+    </div>
+    <div class="stat">
+      <div class="k">CFK (2026) Multiple</div>
+      <div class="v good">3,700.77×</div>
+      <div class="s">+0.0154392528 vs. AW(9) (7.538386)</div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="overview.svg" alt="Overview of the Universal All-m >= 3 Latin-Transversal Three-Way Collapse Theorem and Exact K_9 World-Record Certificate">
+    <figcaption><strong>Left:</strong> Five constructive base families plus Kronecker product closure (<code>kronecker_cell_balanced</code>) prove <code>universal_all_m_ge_3_latin_collapse</code> for every order <code>m ≥ 3</code>. <strong>Right:</strong> Exact <code>K₉</code> distinct-start expected meeting time comparison across all <code>743,178,240</code> <code>S₇</code>-reduced tuples.</figcaption>
+  </figure>
+
+  <h2>1. Universal All-<code>m ≥ 3</code> Constructive Architecture</h2>
+  <p>For any Latin square <code>L</code> and any transversal family <code>T</code> covering every cell <code>(y, x)</code> exactly <code>c</code> times (<code>|T| = m · c</code>), every pair <code>a, b ∈ T</code> satisfies three-way fixed-point collapse <code>τ₁(y) = y ⇔ τ₂(y) = y ⇔ τ₁(y) = τ₂(y)</code> (<code>latin_three_way_collapse</code>), pointwise law <code>|E(H_{a,b})| + 2 · eq(a, b) = 3m</code> (<code>latin_exact_forb_edges</code>), and exact mean <code>∑ |E(H_{a,b})| = |T|²(3m − 2)</code> (<code>cell_balanced_exact_mean_edges</code>). Combining five base families with Kronecker closure (<code>kronecker_cell_balanced</code>) covers every integer <code>m ≥ 3</code>:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Order Class</th>
+        <th>Base Construction</th>
+        <th>Lean Witness</th>
+        <th class="num">Multiplicity c</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Odd <code>m = 2r + 1 ≥ 3</code></td>
+        <td>Cyclic Latin square</td>
+        <td><code>oddCellBalanced</code></td>
+        <td class="num"><code>1</code></td>
+        <td><code>|T| = m</code></td>
+      </tr>
+      <tr>
+        <td><code>m = 4</code></td>
+        <td><code>F₄</code> affine orthomorphism</td>
+        <td><code>f4CellBalanced</code></td>
+        <td class="num"><code>1</code></td>
+        <td><code>|T| = 4</code></td>
+      </tr>
+      <tr>
+        <td><code>m = 6</code></td>
+        <td>Euler non-MOLS <code>MC6_05</code></td>
+        <td><code>mc6_05_CellBalanced</code></td>
+        <td class="num"><code>4</code></td>
+        <td><code>24</code> transversals (sum <code>9,216</code>)</td>
+      </tr>
+      <tr>
+        <td><code>m = 8</code> (<code>K₉</code>)</td>
+        <td>Full <code>AGL(1, F₈)</code> family</td>
+        <td><code>f8CellBalanced</code></td>
+        <td class="num"><code>6</code></td>
+        <td><code>48</code> transversals (sum <code>50,688</code>)</td>
+      </tr>
+      <tr>
+        <td>All <code>m = 2p</code> (prime <code>p ≥ 5</code>)</td>
+        <td>Twisted <code>L₂ₚ</code> 2-orbit multiset</td>
+        <td><code>twisted_2p_cell_balanced</code></td>
+        <td class="num"><code>2(p − 1)²</code></td>
+        <td>Group order <code>4p(p − 1)</code>; resolves <code>m ≡ 2 (mod 4)</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Exact <code>K₉</code> (<code>m = 8</code>, <code>AGL(1, F₈)</code>) World-Record Certificate</h2>
+  <p>Computed over all <code>743,178,240</code> <code>S₇</code>-reduced 3-phase tuples with exact survival moments <code>S = (743178240, 307574784, 127958016, 47775744)</code>, tour-sum moments <code>W = (1680756480, 691584768, 299022912)</code>, and exact stay-vs-move expectations <code>Uⱼ = 9 · Sⱼ</code>:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Strategy on <code>K₉</code> (<code>m = 8</code>)</th>
+        <th>Stay Probabilities <code>p</code></th>
+        <th>Exact Rational <code>R_distinct</code></th>
+        <th class="num">Decimal</th>
+        <th class="num">Gain vs. <code>AW(9)</code></th>
+        <th class="num">CFK LB Multiple</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Anderson–Weber <code>AW(9)</code></td>
+        <td><code>p* ≈ 0.2752563399</code></td>
+        <td>Algebraic (<code>&gt; 7.538385</code> in Lean)</td>
+        <td class="num"><code>7.5383856251</code></td>
+        <td class="num"><code>0</code></td>
+        <td class="num pill-bad"><code>0×</code></td>
+      </tr>
+      <tr>
+        <td>CFK (2026) Thm 2 LB</td>
+        <td><code>p*</code></td>
+        <td><code>483(1 − p*)⁶ / 8⁸ &lt; 41722 / 10¹⁰</code></td>
+        <td class="num"><code>≥ 7.5383814532</code></td>
+        <td class="num"><code>≥ 0.0000041719</code></td>
+        <td class="num"><code>1×</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>AGL(1, F₈)</code> Constant-<code>p</code></strong></td>
+        <td><code>3/11</code></td>
+        <td><code>616785437 / 81983232</code></td>
+        <td class="num"><code>7.5233120475</code></td>
+        <td class="num"><code>+0.0150735776</code></td>
+        <td class="num pill-info"><code>3,613.12×</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>AGL(1, F₈)</code> Dynamic-<code>p</code></strong></td>
+        <td><code>(11/40, 10/37, 1/4)</code></td>
+        <td><code>6918440021831 / 919645000704</code></td>
+        <td class="num"><code>7.5229463723</code></td>
+        <td class="num"><code>+0.0154392528</code></td>
+        <td class="num pill-good"><code>3,700.77×</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Assumptions, Verification &amp; How to Challenge</h2>
+  <ul>
+    <li><strong>Inside the Lean 4.36.0 Kernel (<code>SymmetricRendezvousAllN.lean</code>, <code>2,674</code> lines):</strong> Zero <code>Mathlib</code>, zero <code>sorry</code>, zero <code>native_decide</code>, and strictly standard axioms (<code>[propext, Classical.choice, Quot.sound]</code>). Proves three-way collapse, Kronecker closure, all five base families, <code>universal_all_m_ge_3_latin_collapse</code>, <code>k9_phase1_aw_exact</code>, global lower bound <code>k9_aw_strict_lower_bound</code> (<code>AW(9) &gt; 7.538385</code>), derivative sign lemma <code>k9_aw_deriv_neg_le_027525</code> (<code>p* &gt; 0.27525</code>), 3-phase Bellman fixed-point existence and uniqueness, and <code>k9_record_bounds</code> (<code>&gt; 3,700×</code> dyn, <code>&gt; 3,612×</code> const).</li>
+    <li><strong>Externally Verified (<code>verify.py</code> &amp; C Enumerators):</strong> The <code>743,178,240</code>-tuple <code>K₉</code> moment vectors <code>S, W, U</code> are computed in compiled C (<code>exact_twisted_and_k9.c</code>, <code>check_k9_u_and_mc.c</code>), independently cross-checked for <code>S₀..S₃</code> and <code>W₀</code> by a completely separate pure-Python rook-polynomial DP (<code>check_2_k9_rook_polynomials_and_w0</code>), and validated against literal unreduced two-player Monte Carlo (<code>0</code> phase desyncs).</li>
+    <li><strong>Scope Caveats:</strong> (1) <code>universal_all_m_ge_3_latin_collapse</code> establishes the universal combinatorial <code>3m − 2</code> mean for all <code>m ≥ 3</code>; beating <code>AW(n)</code> asymptotically additionally requires vanishing repeat probability <code>Pr[a = b] = o(1/m)</code> (achieved by <code>AGL(1, F_q)</code> and <code>twisted_2p_cell_balanced</code>, not by the <code>c = 1</code> <code>oddCellBalanced</code> witness). (2) <code>twisted_2p_cell_balanced</code> uses a weighted multiset list <code>T</code> (no <code>T.Nodup</code> required), equivalent to a valid rational mixed distribution over the autotopism orbits. (3) <code>Uⱼ = n Sⱼ</code> holds for step-shift-closed families such as <code>AGL(1, F₈)</code>, not for non-group squares like <code>MC6_05</code>.</li>
+  </ul>
+
+  <h2>4. Reproduce Locally</h2>
+  <pre><code># 1. Standalone Lean 4.36.0 kernel verification (~4.9s, 0 Mathlib, 0 sorry, 0 native_decide)
+ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0 lean SymmetricRendezvousAllN.lean
+
+# 2. Zero-dependency Python + C 6-part verification suite
+python3 verify.py</code></pre>
+
+  <footer>
+    Authored by Josh Roberts (MIT License, <code>CITATION.cff</code>). Builds on Anderson &amp; Weber (1990), Weber (2009, 2012), and Cembrano, Fischer &amp; Klimm (2026, <a href="https://arxiv.org/abs/2604.02058">arXiv:2604.02058</a>). Independent QA &amp; audit logs available in <a href="https://github.com/jrobert1430-cyber/symmetric-rendezvous-all-n/tree/main/audit">audit/</a>.
+  </footer>
+</main>
+</body>
+</html>

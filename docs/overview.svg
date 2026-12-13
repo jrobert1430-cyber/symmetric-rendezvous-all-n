@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Symmetric Rendezvous on Complete Graphs K_n (All n >= 4): Universal Cell-Balanced Latin-Transversal Three-Way Collapse Theorem and Exact K_9 World-Record Certificate">
+  <defs>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="400" fill="#0f172a"/>
+
+  <!-- Header -->
+  <text x="24" y="34" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="18" font-weight="700">Symmetric Rendezvous on Complete Graphs Kₙ (All n ≥ 4)</text>
+  <text x="24" y="52" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="11.5">Universal Cell-Balanced Latin-Transversal Three-Way Collapse (m ≥ 3) &amp; Exact K₉ (m = 8) World-Record Certificate</text>
+
+  <!-- Header Pill -->
+  <rect x="724" y="16" width="212" height="28" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="830" y="34" text-anchor="middle" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="11" font-weight="600">Lean 4.36.0 · 0 sorry · 0 Mathlib</text>
+
+  <!-- Left Panel: Universal All-m >= 3 Theorem -->
+  <rect x="24" y="68" width="446" height="274" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="40" y="90" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="13" font-weight="700">1. Universal All-m ≥ 3 Constructive Proof</text>
+  <text x="40" y="106" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10.5">Five base families + Kronecker closure cover every Kₙ (n = m + 1 ≥ 4)</text>
+
+  <!-- 5 Base Family Chips -->
+  <rect x="40" y="118" width="198" height="32" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="50" y="138" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10.5" font-weight="700">Odd m ≥ 3</text>
+  <text x="228" y="138" text-anchor="end" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10.5">Cyclic Lₘ (c = 1)</text>
+
+  <rect x="40" y="156" width="198" height="32" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="50" y="176" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10.5" font-weight="700">m = 4</text>
+  <text x="228" y="176" text-anchor="end" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10.5">F₄ affine (c = 1)</text>
+
+  <rect x="40" y="194" width="198" height="32" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
+  <text x="50" y="214" fill="#a78bfa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10.5" font-weight="700">m = 6</text>
+  <text x="228" y="214" text-anchor="end" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10.5">Non-MOLS MC6_05 (c = 4)</text>
+
+  <rect x="40" y="232" width="198" height="32" rx="6" fill="#0f172a" stroke="#4ade80" stroke-width="1"/>
+  <text x="50" y="252" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10.5" font-weight="700">m = 8</text>
+  <text x="228" y="252" text-anchor="end" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10.5">AGL(1, F₈) (48 trans., c = 6)</text>
+
+  <rect x="40" y="270" width="198" height="32" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
+  <text x="50" y="290" fill="#a78bfa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10.5" font-weight="700">m = 2p (p ≥ 5)</text>
+  <text x="228" y="290" text-anchor="end" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10.5">Twisted L₂ₚ (c = 2(p−1)²)</text>
+
+  <!-- Connector lines to Kronecker Closure -->
+  <path d="M 238 134 L 252 134 L 252 156 L 264 156" fill="none" stroke="#a78bfa" stroke-width="1.3"/>
+  <path d="M 238 172 L 252 172 L 252 156" fill="none" stroke="#a78bfa" stroke-width="1.3"/>
+  <path d="M 238 210 L 252 210 L 252 156" fill="none" stroke="#a78bfa" stroke-width="1.3"/>
+  <path d="M 238 248 L 252 248 L 252 156" fill="none" stroke="#a78bfa" stroke-width="1.3"/>
+  <path d="M 238 286 L 252 286 L 252 156" fill="none" stroke="#a78bfa" stroke-width="1.3"/>
+  <line x1="252" y1="156" x2="262" y2="156" stroke="#a78bfa" stroke-width="1.4" marker-end="url(#arrow-purple)"/>
+
+  <!-- Kronecker Closure Box -->
+  <rect x="266" y="118" width="188" height="74" rx="8" fill="#0f172a" stroke="#a78bfa" stroke-width="1.3"/>
+  <text x="360" y="138" text-anchor="middle" fill="#a78bfa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="11.5" font-weight="700">Kronecker Product Closure</text>
+  <text x="360" y="156" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">(L₁ ⊗ L₂, T₁ ⊗ T₂)</text>
+  <text x="360" y="174" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10">Preserves cell balance (c₁ · c₂)</text>
+
+  <!-- Arrow down to Master Theorem -->
+  <line x1="360" y1="192" x2="360" y2="207" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Master Theorem Box -->
+  <rect x="266" y="211" width="188" height="91" rx="8" fill="#0f172a" stroke="#4ade80" stroke-width="1.3"/>
+  <text x="360" y="230" text-anchor="middle" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="11.5" font-weight="700">Universal All-m ≥ 3 Theorem</text>
+  <text x="360" y="248" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10">3-Way Collapse for every (a, b):</text>
+  <text x="360" y="264" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">τ₁(y)=y ⇔ τ₂(y)=y ⇔ τ₁=τ₂</text>
+  <text x="360" y="282" text-anchor="middle" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="11" font-weight="700">Mean |E(H)| = 3m − 2</text>
+  <text x="360" y="296" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="9.5">(+1.0 edge vs. 3m − 3 baseline)</text>
+
+  <!-- Left Panel Footnote -->
+  <text x="40" y="326" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10">Note: Beating AW(n) asymptotically also needs Pr[a = b] = o(1/m) (e.g., AGL, twisted L₂ₚ).</text>
+
+  <!-- Right Panel: Exact K_9 World-Record Certificate -->
+  <rect x="486" y="68" width="450" height="274" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="502" y="90" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="13" font-weight="700">2. Exact K₉ (m = 8, AGL(1, F₈)) World-Record Certificate</text>
+  <text x="502" y="106" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10.5">Distinct-start expected time R_distinct across 743,178,240 S₇-reduced tuples</text>
+
+  <!-- Row 1: AW(9) -->
+  <rect x="502" y="118" width="418" height="48" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="514" y="136" fill="#f87171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="11" font-weight="700">Anderson–Weber AW(9) (p* ≈ 0.275256)</text>
+  <text x="908" y="136" text-anchor="end" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">R = 7.5383856251</text>
+  <rect x="514" y="146" width="236" height="8" rx="4" fill="#1e293b"/>
+  <rect x="514" y="146" width="4" height="8" rx="2" fill="#f87171"/>
+  <text x="908" y="155" text-anchor="end" fill="#f87171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10" font-weight="600">Baseline 0× (&gt; 7.538385)</text>
+
+  <!-- Row 2: CFK (2026) Thm 2 LB -->
+  <rect x="502" y="172" width="418" height="48" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="514" y="190" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="11" font-weight="700">CFK (2026) Thm 2 LB (arXiv:2604.02058)</text>
+  <text x="908" y="190" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Δ ≥ 0.0000041719</text>
+  <rect x="514" y="200" width="236" height="8" rx="4" fill="#1e293b"/>
+  <rect x="514" y="200" width="4" height="8" rx="2" fill="#94a3b8"/>
+  <text x="908" y="209" text-anchor="end" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10" font-weight="600">+0.000004 (1× CFK LB)</text>
+
+  <!-- Row 3: Constant p = 3/11 -->
+  <rect x="502" y="226" width="418" height="48" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="514" y="244" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="11" font-weight="700">AGL(1, F₈) Constant (p = 3/11)</text>
+  <text x="908" y="244" text-anchor="end" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">R = 7.5233120475</text>
+  <rect x="514" y="254" width="236" height="8" rx="4" fill="#1e293b"/>
+  <rect x="514" y="254" width="230" height="8" rx="4" fill="#38bdf8"/>
+  <text x="908" y="263" text-anchor="end" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10" font-weight="700">+0.015074 (3,613.12×)</text>
+
+  <!-- Row 4: Dynamic p = (11/40, 10/37, 1/4) -->
+  <rect x="502" y="280" width="418" height="48" rx="6" fill="#0f172a" stroke="#4ade80" stroke-width="1.3"/>
+  <text x="514" y="298" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="11" font-weight="700">AGL(1, F₈) Dynamic (11/40, 10/37, 1/4)</text>
+  <text x="908" y="298" text-anchor="end" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">R = 7.5229463723</text>
+  <rect x="514" y="308" width="236" height="8" rx="4" fill="#1e293b"/>
+  <rect x="514" y="308" width="236" height="8" rx="4" fill="#4ade80"/>
+  <text x="908" y="317" text-anchor="end" fill="#4ade80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10" font-weight="700">+0.015439 (3,700.77×)</text>
+
+  <!-- Bottom Verification Strip -->
+  <rect x="24" y="352" width="912" height="32" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="480" y="372" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="10.5">
+    <tspan fill="#38bdf8" font-weight="700">Verified End-to-End:</tspan>
+    <tspan> Lean 4.36.0 (2,674 lines, standard axioms)  ·  Pure-Python Rook-DP (S₀..S₃, W₀)  ·  C 743.2M-Tuple Enum (Uⱼ = 9Sⱼ)  ·  Literal MC (0 desyncs)</tspan>
+  </text>
+</svg>
